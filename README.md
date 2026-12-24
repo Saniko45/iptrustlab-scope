@@ -3,6 +3,8 @@
 **Go Beyond the Score.**  
 Independent, local-first IP, proxy, and browser fingerprint analysis for Chromium browsers.
 
+**Website & full lab scan:** [iptrustlab.com](https://iptrustlab.com) · [Deutsch](https://iptrustlab.com/de/)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-51E2B8.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-192529.svg)](manifest.json)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0-192529.svg)](#architecture--privacy)
