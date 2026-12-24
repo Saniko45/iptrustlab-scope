@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPTrustLab – Welcome</title>
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <main class="screen">
+    <section class="welcome-card" aria-labelledby="welcomeHeading">
+      <div class="card-top">
+        <div class="brand">
+          <img src="../icons/logo.svg" alt="" class="brand-logo" width="44" height="44">
+          <div>
+            <h1 id="welcomeHeading" class="welcome-title" data-i18n="welcomeHeading">IPTrustLab is ready</h1>
+            <p class="welcome-claim">Go Beyond the Score.</p>
+          </div>
+        </div>
+        <select id="welcomeLangSelect" class="lang-select" data-i18n-aria-label="settingLanguageLabel">
+          <option value="auto" data-i18n="settingLanguageAuto">Auto</option>
+          <option value="en" data-i18n="settingLanguageEn">English</option>
+          <option value="de" data-i18n="settingLanguageDe">Deutsch</option>
+        </select>
+      </div>
+
+      <!-- Bold Zero-Tracking Banner -->
+      <div class="privacy-banner">
+        <strong class="privacy-title" data-i18n="welcomeZeroTrackingTitle">We collect NO data.</strong>
+        <p class="privacy-body" data-i18n="welcomeZeroTrackingBody">100% local in your browser. Zero tracking. No account. No background telemetry.</p>
+      </div>
+
+      <!-- Clean 3-point overview -->
+      <div class="feature-grid">
+        <div class="feat">
+          <h2 data-i18n="welcomeFeat1Title">Quiet by default</h2>
+          <p data-i18n="welcomeFeat1Body">All connection, browser and tracker signals in one compact tile grid. Stays silent until something actually needs attention.</p>
+        </div>
+        <div class="feat">
+          <h2 data-i18n="welcomeFeat2Title">Choose how closely to monitor</h2>
+          <p data-i18n="welcomeFeat2Body">Monitor browser queries is optional and off by default; Block WebRTC leaks is a separate setting.</p>
+        </div>
+        <div class="feat">
+          <h2 data-i18n="welcomeFeat3Title">Explore the details</h2>
+          <p data-i18n="welcomeFeat3Body">Open Details &amp; tools to compare profiles, run further checks and review or adjust the rules.</p>
+        </div>
+      </div>
+
+      <p class="philosophy">A signal is not a verdict.</p>
+
+      <div class="action-row">
+        <button type="button" id="openAdvancedBtn" class="btn-secondary" data-i18n="btnAdvancedMode">Details &amp; tools ↗</button>
+        <button type="button" id="understoodBtn" class="btn-understood" data-i18n="welcomeUnderstoodBtn">Get started</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

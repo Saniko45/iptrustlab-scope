@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a reproducible bug in IPTrustLab Scope
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Extension Version
+      description: Check chrome://extensions or manifest.json
+      placeholder: "0.13.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & OS
+      placeholder: "Chrome 134 / Windows 11"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Exact steps to trigger the issue. Do not include private proxy credentials or personal data.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Observed Behavior
+    validations:
+      required: true

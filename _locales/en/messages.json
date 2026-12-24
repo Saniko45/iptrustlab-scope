@@ -1,0 +1,1694 @@
+{
+  "extName": {
+    "message": "IPTrustLab Scope"
+  },
+  "extDescription": {
+    "message": "Observe browser signals and website activity. Run connection checks when you choose, and optionally restrict WebRTC network paths."
+  },
+  "actionTitle": {
+    "message": "IPTrustLab Scope – View findings"
+  },
+  "ampelAriaLabel": {
+    "message": "Traffic light status indicator (derived strictly from contradictions)"
+  },
+  "ampelNotCheckable": {
+    "message": "Not checkable"
+  },
+  "ampelContradictionsFound": {
+    "message": "Contradictions found"
+  },
+  "headerTabPrefix": {
+    "message": "Tab"
+  },
+  "btnCheckConnection": {
+    "message": "Check connection"
+  },
+  "btnCheckingConnection": {
+    "message": "Checking…"
+  },
+  "hintNoEndpointConfigured": {
+    "message": "No endpoint configured"
+  },
+  "hintEndpointDisabled": {
+    "message": "Disabled in Settings"
+  },
+  "connMetaCheckedAt": {
+    "message": "Last checked (session memory only):"
+  },
+  "connErrorTimeout": {
+    "message": "Query aborted: Request timed out."
+  },
+  "connErrorHttp": {
+    "message": "Endpoint responded with HTTP error status:"
+  },
+  "connErrorJson": {
+    "message": "Endpoint did not return a valid JSON object."
+  },
+  "connErrorNetworkOrCors": {
+    "message": "Endpoint unreachable or missing CORS header (Access-Control-Allow-Origin)."
+  },
+  "statusNotCheckable": {
+    "message": "not checkable"
+  },
+  "statusNotChecked": {
+    "message": "not checked"
+  },
+  "statusNoContradiction": {
+    "message": "No contradiction"
+  },
+  "statusContradiction": {
+    "message": "Contradiction detected"
+  },
+  "rowBrowserVersionLabel": {
+    "message": "Browser & version"
+  },
+  "rowBrowserVersionExplain": {
+    "message": "Shows the browser name and version as reported by the browser. Websites can query similar details."
+  },
+  "rowOsLabel": {
+    "message": "Operating system"
+  },
+  "rowOsExplain": {
+    "message": "Shows operating system details from different browser sources. Comparing them may reveal differences."
+  },
+  "rowLanguagesLabel": {
+    "message": "Language(s)"
+  },
+  "rowLanguagesExplain": {
+    "message": "Shows your primary language or the languages reported by the browser. Their order reflects your language preferences."
+  },
+  "rowTimezoneLabel": {
+    "message": "Timezone"
+  },
+  "rowTimezoneExplain": {
+    "message": "Shows your browser’s timezone. It is compared with the estimated IP timezone in the connection check."
+  },
+  "rowScreenWindowLabel": {
+    "message": "Screen & window"
+  },
+  "rowScreenWindowExplain": {
+    "message": "Shows the screen size and scaling reported by the browser. These values can be part of a browser profile."
+  },
+  "rowHardwareCoresLabel": {
+    "message": "Hardware cores"
+  },
+  "rowHardwareCoresExplain": {
+    "message": "Shows the number of logical CPU cores the browser reports to web content."
+  },
+  "rowDeviceMemoryLabel": {
+    "message": "Device memory"
+  },
+  "rowDeviceMemoryExplain": {
+    "message": "navigator.deviceMemory reports RAM rounded to powers of two and is capped at a maximum of 8 GB by default in Chromium browsers."
+  },
+  "rowPrivacySignalsLabel": {
+    "message": "Do Not Track / Global Privacy Control"
+  },
+  "rowPrivacySignalsExplain": {
+    "message": "Do Not Track (DNT) and Global Privacy Control (GPC) communicate browser privacy preferences to websites. The reading does not show whether a site follows those preferences."
+  },
+  "rowWebrtcPolicyLabel": {
+    "message": "WebRTC setting (chrome.privacy)"
+  },
+  "rowWebrtcPolicyExplain": {
+    "message": "Shows which network paths the browser allows for WebRTC connections. WebRTC is used for features such as video calls."
+  },
+  "rowLocalIceLabel": {
+    "message": "Local ICE candidates (without STUN)"
+  },
+  "rowLocalIceExplain": {
+    "message": "Checks purely locally (iceServers: [], zero network traffic) whether your browser hides local LAN IP addresses behind random .local mDNS hostnames."
+  },
+  "rowThirdPartyCookiesLabel": {
+    "message": "Third-party cookies"
+  },
+  "rowThirdPartyCookiesExplain": {
+    "message": "Shows the global third-party cookie setting readable via chrome.privacy. Site-specific protections (such as Brave Shields) may block cross-site cookies separately per page."
+  },
+  "rowConnIpCountryLabel": {
+    "message": "IP address & country"
+  },
+  "rowConnIpCountryExplain": {
+    "message": "Shows your public IP address or its estimated location as reported by the configured IP check server."
+  },
+  "rowConnIspLabel": {
+    "message": "Network operator / ASN"
+  },
+  "rowConnIspExplain": {
+    "message": "Shows the network operator or its network number (ASN) as reported by the IP check server."
+  },
+  "rowConnFlagsLabel": {
+    "message": "VPN / proxy / datacenter hint"
+  },
+  "rowConnFlagsExplain": {
+    "message": "Shows whether the check server associates the IP address with a VPN, proxy, Tor, or datacenter network. The classification describes the network."
+  },
+  "rowCmpTimezoneLabel": {
+    "message": "Comparison: Timezone (browser vs. IP)"
+  },
+  "rowCmpTimezoneExplain": {
+    "message": "Compares the browser timezone with the estimated timezone of the public IP address. The thresholds define when they count as different."
+  },
+  "rowCmpLanguageLabel": {
+    "message": "Comparison: Language vs. country"
+  },
+  "rowCmpLanguageExplain": {
+    "message": "Compares browser languages with languages associated with the estimated IP country. Your language preferences may explain a difference."
+  },
+  "rowCmpWebrtcLabel": {
+    "message": "Comparison: WebRTC IP (STUN) vs. connection"
+  },
+  "rowCmpWebrtcExplain": {
+    "message": "Compares the public WebRTC IP from the optional STUN check with the public IP from the connection check when the two can be compared."
+  },
+  "valPrimaryPrefix": {
+    "message": "Primary"
+  },
+  "valListPrefix": {
+    "message": "List"
+  },
+  "valScreenPrefix": {
+    "message": "Screen"
+  },
+  "valAvailPrefix": {
+    "message": "avail."
+  },
+  "valWindowPrefix": {
+    "message": "Window"
+  },
+  "valBitSuffix": {
+    "message": "bit"
+  },
+  "valLogicalCores": {
+    "message": "logical cores"
+  },
+  "valMemoryCapHint": {
+    "message": "(API cap 8 GB)"
+  },
+  "valDntEnabled": {
+    "message": "active (1)"
+  },
+  "valDntDisabled": {
+    "message": "declined (0)"
+  },
+  "valDntUnset": {
+    "message": "not set"
+  },
+  "valGpcEnabled": {
+    "message": "active"
+  },
+  "valGpcDisabled": {
+    "message": "inactive"
+  },
+  "valGpcUnsupported": {
+    "message": "not set"
+  },
+  "valWebrtcDefault": {
+    "message": "Default – all interfaces (default)"
+  },
+  "valWebrtcPubPriv": {
+    "message": "Public & private interfaces"
+  },
+  "valWebrtcPubOnly": {
+    "message": "Public interface only"
+  },
+  "valWebrtcDisableUdp": {
+    "message": "Disable non-proxied UDP (strict)"
+  },
+  "valIceMdnsOnly": {
+    "message": "mDNS obfuscation active (.local only)"
+  },
+  "valIceMdnsPartial": {
+    "message": "mDNS partially active (.local + open IP)"
+  },
+  "valIceOpenIp": {
+    "message": "mDNS inactive (local IP visible)"
+  },
+  "valIceNoCandidates": {
+    "message": "No candidates emitted (suppressed)"
+  },
+  "valCandidatesUnit": {
+    "message": "candidates"
+  },
+  "valCookiesAllowed": {
+    "message": "Allowed (global setting)"
+  },
+  "valCookiesBlocked": {
+    "message": "Blocked"
+  },
+  "valAllCookiesDisabled": {
+    "message": "Blocked (all cookies disabled)"
+  },
+  "valControlledByExtension": {
+    "message": "controlled by extension"
+  },
+  "valBraveShieldsNote": {
+    "message": "Brave Shields filters per site"
+  },
+  "valFlagVpn": {
+    "message": "VPN"
+  },
+  "valFlagProxy": {
+    "message": "Proxy"
+  },
+  "valFlagTor": {
+    "message": "Tor"
+  },
+  "valFlagDatacenter": {
+    "message": "Datacenter"
+  },
+  "valWebrtcDifferentIp": {
+    "message": "different IP than your connection"
+  },
+  "valWebrtcSameIp": {
+    "message": "matches your connection"
+  },
+  "valWebrtcNoPublicIp": {
+    "message": "No public IP exposed via WebRTC"
+  },
+  "settingLanguageLabel": {
+    "message": "Interface language"
+  },
+  "settingLanguageAuto": {
+    "message": "Automatic (browser language)"
+  },
+  "settingLanguageDe": {
+    "message": "Deutsch"
+  },
+  "settingLanguageEn": {
+    "message": "English"
+  },
+  "settingIpEnabledLabel": {
+    "message": "Enable manual connection check (can be disabled anytime)"
+  },
+  "settingIpUrlLabel": {
+    "message": "IP Endpoint"
+  },
+  "settingIpUrlPlaceholder": {
+    "message": "https://iptrustlab.com/api/ip.php"
+  },
+  "settingStunEnabledLabel": {
+    "message": "Optional: Run WebRTC STUN check on the same button click"
+  },
+  "settingStunUrlLabel": {
+    "message": "STUN Server"
+  },
+  "settingStunUrlPlaceholder": {
+    "message": "stun:130.162.57.91:3478"
+  },
+  "settingIpSaveBtn": {
+    "message": "Save"
+  },
+  "settingResetSessionBtn": {
+    "message": "Clear session result"
+  },
+  "settingIpSavedFeedback": {
+    "message": "Settings saved locally."
+  },
+  "settingSessionClearedFeedback": {
+    "message": "Ephemeral connection result cleared from session storage."
+  },
+  "settingIpUrlInvalidFeedback": {
+    "message": "Please leave IP endpoint empty or enter a valid HTTP(S) URL."
+  },
+  "settingStunUrlInvalidFeedback": {
+    "message": "Please leave STUN server empty or use stun:host:port or stuns:host:port format."
+  },
+  "settingIpHint": {
+    "message": "No automatic background connections: A query to your endpoint (and optional STUN server) only runs when you click “Check connection” above."
+  },
+  "thresholdsHeading": {
+    "message": "Transparent thresholds & rules (config/thresholds.js)"
+  },
+  "thresholdsIntro": {
+    "message": "All thresholds and comparison rules live openly in config/thresholds.js. There are no hidden filters or limits."
+  },
+  "thresholdAmpelYellowLabel": {
+    "message": "Yellow light from contradictions"
+  },
+  "thresholdAmpelYellowExplain": {
+    "message": "The browser and connection indicator turns yellow at this number of discrepancies."
+  },
+  "thresholdAmpelRedLabel": {
+    "message": "Red light from contradictions"
+  },
+  "thresholdAmpelRedExplain": {
+    "message": "The browser and connection indicator turns red at this number of discrepancies."
+  },
+  "thresholdTzDiffLabel": {
+    "message": "Allowed timezone UTC difference (min)"
+  },
+  "thresholdTzDiffExplain": {
+    "message": "Maximum allowed difference in minutes between the browser and IP timezones, measured by their offsets from UTC."
+  },
+  "thresholdTzExactIdLabel": {
+    "message": "Require exact IANA timezone ID"
+  },
+  "thresholdTzExactIdExplain": {
+    "message": "When this rule is enabled, the timezone names must also match. Different names count as a discrepancy even when the UTC offsets match."
+  },
+  "thresholdPrimaryLangOnlyLabel": {
+    "message": "Language check uses primary language only"
+  },
+  "thresholdPrimaryLangOnlyExplain": {
+    "message": "When this rule is enabled, only the browser’s primary language is compared with the languages associated with the estimated IP country."
+  },
+  "thresholdLocalIceTimeoutLabel": {
+    "message": "Local ICE check timeout without STUN (ms)"
+  },
+  "thresholdLocalIceTimeoutExplain": {
+    "message": "Maximum time to wait while collecting the addresses the browser proposes for WebRTC connections locally."
+  },
+  "thresholdStunTimeoutLabel": {
+    "message": "Optional STUN check timeout (ms)"
+  },
+  "thresholdStunTimeoutExplain": {
+    "message": "Maximum time to wait for the optional public WebRTC IP lookup via the STUN server."
+  },
+  "thresholdIpTimeoutLabel": {
+    "message": "Manual endpoint request timeout (ms)"
+  },
+  "thresholdIpTimeoutExplain": {
+    "message": "Maximum time to wait for the configured IP check server to respond to “Check connection.”"
+  },
+  "thresholdMaxBadgeLabel": {
+    "message": "Toolbar badge display cap"
+  },
+  "thresholdMaxBadgeExplain": {
+    "message": "Highest number shown on the extension icon. A plus sign appears above this count, for example “99+.”"
+  },
+  "valWebrtcOtherFamily": {
+    "message": "Only the other IP version is visible (e.g. IPv6 instead of IPv4) – no comparison possible, no contradiction"
+  },
+  "valAlsoOtherFamily": {
+    "message": "Additionally other IP version (not compared):"
+  },
+  "valFlagNone": {
+    "message": "No hint"
+  },
+  "valFlagsNotProvided": {
+    "message": "Not provided by endpoint"
+  },
+  "recheckBtnLabel": {
+    "message": "Recheck this page"
+  },
+  "pageNoteUncheckable": {
+    "message": "This page cannot be observed technically (e.g. internal browser page such as chrome:// or brave://, Web Store, or local file without file URL access)."
+  },
+  "categoryLabelPrefix": {
+    "message": "Category:"
+  },
+  "categoryFingerprinting": {
+    "message": "Fingerprinting"
+  },
+  "categoryBotDetection": {
+    "message": "Bot Detection"
+  },
+  "categoryFraudPrevention": {
+    "message": "Fraud Prevention"
+  },
+  "categoryCaptcha": {
+    "message": "CAPTCHA"
+  },
+  "confidenceLabelPrefix": {
+    "message": "Confidence:"
+  },
+  "confidenceCertain": {
+    "message": "certain"
+  },
+  "confidenceProbable": {
+    "message": "probable"
+  },
+  "reasonsHeading": {
+    "message": "Detection reason:"
+  },
+  "reasonTypeScriptDomain": {
+    "message": "Script domain"
+  },
+  "reasonTypeUrlPattern": {
+    "message": "URL pattern"
+  },
+  "reasonTypeGlobalObject": {
+    "message": "Global object"
+  },
+  "reasonTypeCookie": {
+    "message": "Cookie"
+  },
+  "reasonFirstPartySuffix": {
+    "message": "(first-party domain/subdomain)"
+  },
+  "reasonUnconfirmedBadge": {
+    "message": "unverified"
+  },
+  "thresholdYellowLabel": {
+    "message": "Yellow badge from vendors"
+  },
+  "thresholdYellowExplain": {
+    "message": "The extension icon turns yellow at this count of services that affect the page status. CAPTCHA and firewall/CDN findings are excluded from this count."
+  },
+  "thresholdRedLabel": {
+    "message": "Red badge from vendors"
+  },
+  "thresholdRedExplain": {
+    "message": "The extension icon turns red at this count of services that affect the page status. Detected browser queries or associated requests can also trigger red while monitoring is active."
+  },
+  "thresholdCertainLabel": {
+    "message": "Confidence “certain” from features"
+  },
+  "thresholdCertainExplain": {
+    "message": "Minimum number of distinct traits for a service finding to be classified as “certain.” Below this number it is classified as “probable.”"
+  },
+  "thresholdLateScanLabel": {
+    "message": "Follow-up check after page load (ms)"
+  },
+  "thresholdLateScanExplain": {
+    "message": "Delay before a one-time follow-up check for traits that the website makes available later."
+  },
+  "thresholdDebounceLabel": {
+    "message": "DOM mutation debounce (ms)"
+  },
+  "thresholdDebounceExplain": {
+    "message": "Delay used to group newly added scripts and embedded windows for a check."
+  },
+  "pageUnconfirmedHint": {
+    "message": "“unverified” = indicator comes from field observations, not public vendor documentation. Hover over a reason to see its source."
+  },
+  "categoryWafCdn": {
+    "message": "Firewall/CDN"
+  },
+  "probeScriptLabel": {
+    "message": "Script"
+  },
+  "probeScriptUnknown": {
+    "message": "Unknown script / inline"
+  },
+  "probeCategoriesHeading": {
+    "message": "Probed categories:"
+  },
+  "probeRulesHeading": {
+    "message": "Triggering rule:"
+  },
+  "probeRuleDistinct": {
+    "message": "Distinct categories in window"
+  },
+  "probeRuleStrong": {
+    "message": "Strong categories in window"
+  },
+  "probeRuleFonts": {
+    "message": "Font checks in window"
+  },
+  "sentToBasisSameScript": {
+    "message": "same script"
+  },
+  "sentToBasisTemporal": {
+    "message": "temporally inferred"
+  },
+  "thresholdProbeWindowLabel": {
+    "message": "Probing evaluation window (ms)"
+  },
+  "thresholdProbeWindowExplain": {
+    "message": "Rolling time window in which browser queries are evaluated together as a pattern."
+  },
+  "thresholdProbeDistinctLabel": {
+    "message": "Minimum distinct categories"
+  },
+  "thresholdProbeDistinctExplain": {
+    "message": "Minimum number of different categories within the time window for a browser-query pattern to count as a finding."
+  },
+  "thresholdProbeStrongCatsLabel": {
+    "message": "Strong fingerprinting categories"
+  },
+  "thresholdProbeStrongCatsExplain": {
+    "message": "Categories of browser queries given extra weight by a separate fingerprinting rule."
+  },
+  "thresholdProbeStrongMinLabel": {
+    "message": "Minimum strong categories"
+  },
+  "thresholdProbeStrongMinExplain": {
+    "message": "Minimum number of distinct high-weight categories within the time window for a pattern to count as a finding."
+  },
+  "thresholdProbeFontsLabel": {
+    "message": "Minimum font checks"
+  },
+  "thresholdProbeFontsExplain": {
+    "message": "Minimum number of font queries within the time window for the extension to report a finding."
+  },
+  "thresholdCorrelateWindowLabel": {
+    "message": "Request correlation window (ms)"
+  },
+  "thresholdCorrelateWindowExplain": {
+    "message": "Time after the last browser query in a finding during which an outgoing request with a payload can be linked by timing."
+  },
+  "thresholdBatchIntervalLabel": {
+    "message": "In-page batching interval (ms)"
+  },
+  "thresholdBatchIntervalExplain": {
+    "message": "Interval at which the extension receives batches of observed browser queries."
+  },
+  "thresholdAsyncStackLimitLabel": {
+    "message": "Max fresh stacks per API (async)"
+  },
+  "thresholdAsyncStackLimitExplain": {
+    "message": "Limits how often the extension traces delayed script calls for each browser interface. It continues counting calls after the limit, sometimes without a script attribution."
+  },
+  "thresholdStackCacheLimitLabel": {
+    "message": "Max cached stacks per frame"
+  },
+  "thresholdStackCacheLimitExplain": {
+    "message": "Maximum number of cached links between browser interfaces and scripts per main or embedded window."
+  },
+  "thresholdMaxProbeBatchesLabel": {
+    "message": "Max stored probing batches per tab"
+  },
+  "thresholdMaxProbeBatchesExplain": {
+    "message": "Maximum number of browser-query batches temporarily kept per tab for analysis."
+  },
+  "thresholdMaxRequestsLabel": {
+    "message": "Max stored request metadata per tab"
+  },
+  "thresholdMaxRequestsExplain": {
+    "message": "Maximum number of outgoing requests whose metadata is temporarily kept per tab for association."
+  },
+  "pageAmpelAria": {
+    "message": "Traffic light for this page"
+  },
+  "pageHeroOnlyProtection": {
+    "message": "This page only uses a security service"
+  },
+  "pageHeroClean": {
+    "message": "Nothing unusual on this page"
+  },
+  "pageHostLocalFile": {
+    "message": "Local file"
+  },
+  "sentMethodSizeLabel": {
+    "message": "Request"
+  },
+  "sentExplainSameScript": {
+    "message": "The probing script itself initiated this network request."
+  },
+  "sentExplainTemporal": {
+    "message": "Request with payload sent shortly after probing."
+  },
+  "toastVendorDetected": {
+    "message": "{name} detected ({category})"
+  },
+  "toastProbingAttempt": {
+    "message": "{actor} is creating a fingerprint: checks {categories}"
+  },
+  "toastDataSent": {
+    "message": "Data sent to {host}"
+  },
+  "toastActorThisPage": {
+    "message": "This page"
+  },
+  "toastListAnd": {
+    "message": "and"
+  },
+  "toastMoreCategories": {
+    "message": "{n} more"
+  },
+  "toastMoreFindingsOne": {
+    "message": "(+1 more finding)"
+  },
+  "toastMoreFindingsMany": {
+    "message": "(+{n} more findings)"
+  },
+  "toastCloseAria": {
+    "message": "Dismiss notice"
+  },
+  "probeCatCanvas": {
+    "message": "how your browser draws images (Canvas)"
+  },
+  "probeCatWebgl": {
+    "message": "your graphics card (WebGL)"
+  },
+  "probeCatAudio": {
+    "message": "your sound chip (Audio)"
+  },
+  "probeCatFonts": {
+    "message": "your installed fonts (Fonts)"
+  },
+  "probeCatNavigator": {
+    "message": "device data such as processor and memory (Navigator)"
+  },
+  "probeCatScreen": {
+    "message": "your screen size (Screen)"
+  },
+  "probeCatIntl": {
+    "message": "language and time zone (Intl)"
+  },
+  "probeCatMedia": {
+    "message": "your camera and microphone list (Media)"
+  },
+  "probeCatWebrtc": {
+    "message": "your network connection (WebRTC)"
+  },
+  "probeCatSpeech": {
+    "message": "your speech output (Speech)"
+  },
+  "probeCatExtensions": {
+    "message": "installed browser extensions (Extensions)"
+  },
+  "probeCatCss": {
+    "message": "font and layout rendering queries (DOM/CSS)"
+  },
+  "optionsPageTitle": {
+    "message": "IPTrustLab – Details & tools"
+  },
+  "settingSilentModeLabel": {
+    "message": "Show page notices"
+  },
+  "settingSilentModeDesc": {
+    "message": "Briefly displays new findings on the website. When turned off, all findings remain visible inside the extension."
+  },
+  "settingRedOnlyLabel": {
+    "message": "Red notices only"
+  },
+  "settingRedOnlyDesc": {
+    "message": "Sub-option: shows only red fingerprinting notices when “Show page notices” is turned on."
+  },
+  "thresholdToastGroupLabel": {
+    "message": "Group new notices within (ms)"
+  },
+  "thresholdToastGroupExplain": {
+    "message": "Time window in which new findings are combined into one page notice."
+  },
+  "thresholdToastDurationLabel": {
+    "message": "Notice display duration (ms)"
+  },
+  "thresholdToastDurationExplain": {
+    "message": "How long a page notice stays visible. The countdown pauses while the pointer is over it."
+  },
+  "thresholdToastMaxVisibleLabel": {
+    "message": "Max simultaneously visible notices"
+  },
+  "thresholdToastMaxVisibleExplain": {
+    "message": "Maximum number of page notices visible at once."
+  },
+  "welcomeHeading": {
+    "message": "IPTrustLab is ready"
+  },
+  "welcomeUnderstoodBtn": {
+    "message": "Get started"
+  },
+  "btnDetailsClose": {
+    "message": "Close details"
+  },
+  "btnWebrtcLockLabel": {
+    "message": "Block WebRTC leaks"
+  },
+  "webrtcLockExplain": {
+    "message": "Restricts direct WebRTC traffic outside your proxy (“Block WebRTC leaks”); does not guarantee protection from all IP leaks."
+  },
+  "btnFullScanWeb": {
+    "message": "Full scan in the lab ↗"
+  },
+  "btnFullScanWebSub": {
+    "message": "iptrustlab.com · New tab"
+  },
+  "btnApiCaptureLabel": {
+    "message": "Monitor browser queries"
+  },
+  "apiCaptureHint": {
+    "message": "Shows when page scripts query browser characteristics (fingerprinting); the website may detect this monitoring."
+  },
+  "btnExportJson": {
+    "message": "Copy JSON"
+  },
+  "btnExportMd": {
+    "message": "Copy MD"
+  },
+  "exportCopiedFeedback": {
+    "message": "Copied ✓"
+  },
+  "reasonTypeResponseHeader": {
+    "message": "Response header"
+  },
+  "btnAdvancedMode": {
+    "message": "Details & tools ↗"
+  },
+  "advBadgeLabel": {
+    "message": "DETAILS & TOOLS"
+  },
+  "advConnPanelTitle": {
+    "message": "CONNECTION & IP"
+  },
+  "advBrowserPanelTitle": {
+    "message": "BROWSER & DEVICE"
+  },
+  "advWebrtcPanelTitle": {
+    "message": "CONNECTION CONSISTENCY"
+  },
+  "advStatusPanelTitle": {
+    "message": "PRIVACY & MONITORING"
+  },
+  "advTabsPanelTitle": {
+    "message": "FINDINGS IN OPEN TABS"
+  },
+  "advSignalsTitle": {
+    "message": "RAW MEASUREMENTS (JSON)"
+  },
+  "advSettingsHeading": {
+    "message": "SETTINGS"
+  },
+  "btnResetDefaults": {
+    "message": "Reset"
+  },
+  "thrGroupAlerts": {
+    "message": "Badge & Page Alerts"
+  },
+  "thrGroupComparisons": {
+    "message": "Contradictions & Comparisons"
+  },
+  "thrGroupDetection": {
+    "message": "Detector & Monitor browser queries"
+  },
+  "thrGroupNetwork": {
+    "message": "Network & WebRTC Timeouts"
+  },
+  "kvBrowser": {
+    "message": "Browser"
+  },
+  "kvOs": {
+    "message": "OS"
+  },
+  "kvTimezone": {
+    "message": "Timezone"
+  },
+  "kvLanguage": {
+    "message": "Language"
+  },
+  "kvNetwork": {
+    "message": "Network"
+  },
+  "kvLocation": {
+    "message": "Location"
+  },
+  "tileNotCheckedTitle": {
+    "message": "Not checked yet"
+  },
+  "tileClickCheckHint": {
+    "message": "Click Check Connection below."
+  },
+  "vpnFlagDetected": {
+    "message": "Network hint (VPN / Proxy / Tor / Data center)"
+  },
+  "vpnFlagNone": {
+    "message": "No network flags found"
+  },
+  "webrtcPolicyLabel": {
+    "message": "WebRTC Policy"
+  },
+  "webrtcStunLabel": {
+    "message": "WebRTC STUN"
+  },
+  "tileMismatchLabel": {
+    "message": "Mismatch"
+  },
+  "tileScreenLabel": {
+    "message": "Screen"
+  },
+  "tileHardwareLabel": {
+    "message": "Hardware"
+  },
+  "noneDetected": {
+    "message": "None detected"
+  },
+  "activeSearchOffHint": {
+    "message": "“Monitor browser queries” is turned off. Browser query patterns are not measured."
+  },
+  "tileTzShort": {
+    "message": "TIME ZONE"
+  },
+  "tileLangShort": {
+    "message": "LANGUAGE"
+  },
+  "tileServicesShort": {
+    "message": "SERVICES"
+  },
+  "tileProbesShort": {
+    "message": "Browser API calls"
+  },
+  "tileSentShort": {
+    "message": "Associated requests"
+  },
+  "alertAttentionPrefix": {
+    "message": "Attention"
+  },
+  "welcomeZeroTrackingTitle": {
+    "message": "Your observations stay in your browser."
+  },
+  "welcomeZeroTrackingBody": {
+    "message": "No account or background telemetry. External checks start when you choose; the relevant server receives the information necessary for that check."
+  },
+  "welcomeFeat1Title": {
+    "message": "Observe locally"
+  },
+  "welcomeFeat1Body": {
+    "message": "See browser and connection measurements together with findings from the current page."
+  },
+  "welcomeFeat2Title": {
+    "message": "Choose how closely to monitor"
+  },
+  "welcomeFeat2Body": {
+    "message": "“Monitor browser queries” is optional and off by default; “Block WebRTC leaks” is a separate setting."
+  },
+  "welcomeFeat3Title": {
+    "message": "Explore the details"
+  },
+  "welcomeFeat3Body": {
+    "message": "Open Details & tools to compare profiles, run further checks and review or adjust the rules."
+  },
+  "advSigLabel": {
+    "message": "PROFILE SIGNATURE"
+  },
+  "btnCopySignature": {
+    "message": "Copy"
+  },
+  "advCrossCtxTitle": {
+    "message": "BROWSER CONTEXT COMPARISON (WINDOW | WORKER | IFRAME)"
+  },
+  "ctxColSignal": {
+    "message": "Signal"
+  },
+  "advProxyCheckTitle": {
+    "message": "PROXY CHECK"
+  },
+  "proxyIdleBadge": {
+    "message": "MANUAL CHECK"
+  },
+  "proxyInputPlaceholder": {
+    "message": "host:port or user:pass@host:port (one per line)"
+  },
+  "proxyMaskCredsLabel": {
+    "message": "Hide logins in results"
+  },
+  "btnCheckProxies": {
+    "message": "Check proxies"
+  },
+  "proxyColExitIp": {
+    "message": "Exit IP"
+  },
+  "proxyBatchLimitErr": {
+    "message": "Please enter a valid proxy count"
+  },
+  "proxyCheckFailedErr": {
+    "message": "Proxy check failed."
+  },
+  "settingProxyUrlLabel": {
+    "message": "Proxy Check Endpoint"
+  },
+  "settingProxyUrlPlaceholder": {
+    "message": "https://proxy.iptrustlab.de/proxy"
+  },
+  "thresholdProbeCssLabel": {
+    "message": "Min. DOM/CSS probes (getClientRects / matchMedia)"
+  },
+  "thresholdProxyMaxBatchLabel": {
+    "message": "Max. proxies per check batch"
+  },
+  "thresholdProxyTimeoutLabel": {
+    "message": "Proxy check timeout (ms)"
+  },
+  "advProfileDiffTitle": {
+    "message": "PROFILE COMPARISON (SNAPSHOTS)"
+  },
+  "btnSaveSnapshot": {
+    "message": "Save snapshot"
+  },
+  "btnClearSnapshots": {
+    "message": "Clear snapshots"
+  },
+  "snapColBefore": {
+    "message": "Snapshot A"
+  },
+  "snapColAfter": {
+    "message": "Snapshot B / current"
+  },
+  "snapNoneSaved": {
+    "message": "No snapshot saved yet"
+  },
+  "advNetFpTitle": {
+    "message": "CONNECTION FINGERPRINT (TLS / JA4 & HTTP/2)"
+  },
+  "btnCheckNetFp": {
+    "message": "Check connection fingerprint"
+  },
+  "netFpPrivacyNotice": {
+    "message": "Only on your click. proxy.iptrustlab.de:8443/fp observes the source IP and connection characteristics and returns the available fingerprint measurements."
+  },
+  "advHeaderDiffTitle": {
+    "message": "BROWSER & HTTP HEADER COMPARISON"
+  },
+  "btnCheckHeaders": {
+    "message": "Compare HTTP headers"
+  },
+  "hdrDiffPrivacyNotice": {
+    "message": "Only on your click. iptrustlab.com/api/headers.php receives your source IP and HTTP headers; your browser compares the returned headers with its local values."
+  },
+  "advSiteMatrixTitle": {
+    "message": "SERVICES ACROSS WEBSITES (SESSION)"
+  },
+  "vpnFlagNotCheckable": {
+    "message": "Not checkable"
+  },
+  "tileIpShort": {
+    "message": "IP ADDRESS"
+  },
+  "tileNetShort": {
+    "message": "NETWORK"
+  },
+  "tileOsShort": {
+    "message": "SYSTEM"
+  },
+  "tileScreenShort": {
+    "message": "SCREEN"
+  },
+  "tileHwShort": {
+    "message": "HARDWARE"
+  },
+  "tilePrivShort": {
+    "message": "PRIVACY"
+  },
+  "tipTileIp": {
+    "message": "Shows the address and network reported by the connection check."
+  },
+  "tipTileNet": {
+    "message": "Shows how the IP address is classified, not whether the connection is trustworthy."
+  },
+  "tipTileWebrtc": {
+    "message": "Checks whether the browser's real-time connection reveals a different public IP."
+  },
+  "tipTileTz": {
+    "message": "Compares your browser time zone with the estimated IP location."
+  },
+  "tipTileLang": {
+    "message": "Compares your browser language with languages associated with the IP country."
+  },
+  "tipTileOs": {
+    "message": "Compares operating system and browser information from different sources."
+  },
+  "tipTileScreen": {
+    "message": "Shows the screen dimensions and scaling reported by your browser."
+  },
+  "tipTileHw": {
+    "message": "Shows processor and memory information available to browser scripts."
+  },
+  "tipTilePriv": {
+    "message": "Shows selected settings, not an overall privacy rating."
+  },
+  "tipTileServices": {
+    "message": "Shows services identified by matching known technical indicators."
+  },
+  "tipTileProbes": {
+    "message": "Shows browser API calls where scripts query characteristics in patterns matching our fingerprinting rules."
+  },
+  "tipTileSent": {
+    "message": "Lists associated requests linked to fingerprinting signals, without proving which data was transferred."
+  },
+  "badgeMatch": {
+    "message": "Match"
+  },
+  "badgeDiff": {
+    "message": "Different"
+  },
+  "badgeNetworkHint": {
+    "message": "Hint"
+  },
+  "badgeNoFlags": {
+    "message": "No flags"
+  },
+  "badgeRestricted": {
+    "message": "Restricted"
+  },
+  "badgeDefault": {
+    "message": "Default"
+  },
+  "proxyColLocationNet": {
+    "message": "Location & Network"
+  },
+  "proxyColType": {
+    "message": "Type"
+  },
+  "proxyColAbuse": {
+    "message": "Abuse (FFraud)"
+  },
+  "btnRestartTutorial": {
+    "message": "Restart tutorial"
+  },
+  "tutorialResetFeedback": {
+    "message": "Tutorial will open next time you click the extension icon."
+  },
+  "tutBtnNext": {
+    "message": "Next"
+  },
+  "tutBtnBack": {
+    "message": "Back"
+  },
+  "tutBtnSkip": {
+    "message": "Skip tutorial"
+  },
+  "tutBtnFinish": {
+    "message": "Finish"
+  },
+  "tutStep1Title": {
+    "message": "Readings and page findings"
+  },
+  "tutStep1Body": {
+    "message": "The tiles show browser readings and indicators detected on the current page. Open a tile for details. A signal is not a verdict."
+  },
+  "tutStep2Title": {
+    "message": "Monitor browser queries"
+  },
+  "tutStep2Body": {
+    "message": "The highlighted switch shows patterns of scripts querying browser traits such as fonts or graphics. The website may notice this monitoring. Reload pages that are already open after turning it on."
+  },
+  "tutStep3Title": {
+    "message": "Show page notices"
+  },
+  "tutStep3Body": {
+    "message": "The highlighted switch displays new findings on the website. “Red notices only” limits these notices. Findings remain visible in the extension."
+  },
+  "tutStep4Title": {
+    "message": "Block WebRTC leaks"
+  },
+  "tutStep4Body": {
+    "message": "The highlighted switch restricts direct WebRTC connections that bypass a proxy. This can affect features such as video calls. Use the connection check to compare the visible IP addresses."
+  },
+  "tutStep5Title": {
+    "message": "Check connection"
+  },
+  "tutStep5Body": {
+    "message": "The highlighted button looks up your public IP using the configured check server. The optional WebRTC check adds another IP reading for comparison."
+  },
+  "tutStep6Title": {
+    "message": "Continue to “Details & Tools”"
+  },
+  "tutStep6Body": {
+    "message": "The extension is now opening “Details & Tools.” That page has comparisons, the session log, and additional checks."
+  },
+  "tutStep7Title": {
+    "message": "Welcome to “Details & Tools”"
+  },
+  "tutStep7Body": {
+    "message": "Select “Tour this page” to explore each section. You can restart the popup tutorial from Settings."
+  },
+  "visibilityFrameLabel": {
+    "message": "Visibility"
+  },
+  "visibilityFrameTooltip": {
+    "message": "When switched on, the website may notice that it is being observed."
+  },
+  "pageAmpelOffLabel": {
+    "message": "Status off"
+  },
+  "pageAmpelOffHint": {
+    "message": "Status is off because browser query monitoring is turned off. Known services are still checked."
+  },
+  "pageAmpelOffReloadHint": {
+    "message": "“Monitor browser queries” is turned on, but only runs in this tab after reloading the page. Known services are still checked."
+  },
+  "pageAmpelReloadShort": {
+    "message": "reload needed"
+  },
+  "pageStatusUncheckableHint": {
+    "message": "Internal browser page or protected view – technically not checkable."
+  },
+  "btnClearMatrix": {
+    "message": "Clear list"
+  },
+  "hdrColJsLocal": {
+    "message": "JavaScript (Local)"
+  },
+  "hdrColHttpServer": {
+    "message": "HTTP Header (Server)"
+  },
+  "valOn": {
+    "message": "ON"
+  },
+  "valOff": {
+    "message": "OFF"
+  },
+  "unitCatShort": {
+    "message": "cat"
+  },
+  "unitCallsShort": {
+    "message": "calls"
+  },
+  "badgeNoPublicIp": {
+    "message": "No public IP"
+  },
+  "badgeOtherIpFam": {
+    "message": "Other IP ver."
+  },
+  "badgeIdentical": {
+    "message": "IDENTICAL"
+  },
+  "snapLiveCurrent": {
+    "message": "Live (current)"
+  },
+  "advSigVendorsLabel": {
+    "message": "Signature vendors"
+  },
+  "advSigVendorsVal": {
+    "message": "24 (open source)"
+  },
+  "advStorageLabel": {
+    "message": "Storage"
+  },
+  "advStorageVal": {
+    "message": "100% local"
+  },
+  "proxyPrivacyNoticeVerified": {
+    "message": "Only on your click. The configured proxy check server ({proxyEndpoint}) tests the entered proxy lines (including logins) in volatile memory without logging or storing them. Reachable exit IPs are then looked up via the configured IP check server ({ipEndpoint}) without sending logins. Hiding logins changes the results display only."
+  },
+  "proxyPrivacyCustomIpNote": {
+    "message": "Your custom IP check server is governed by its own rules."
+  },
+  "proxyPrivacyNoticeCustom": {
+    "message": "Only on your click. The entered proxy lines (including logins) are sent to your configured proxy check server ({proxyEndpoint}) – custom servers are governed by their own rules (no no-log commitment from IPTrustLab). Reachable exit IPs are then looked up via {ipEndpoint} without sending logins. Hiding logins changes the results display only."
+  },
+  "advSignatureTip": {
+    "message": "The profile signature summarizes selected measurements in a compact identifier. Use it to compare readings more easily."
+  },
+  "advConnectionTip": {
+    "message": "Shows the public IP address and the network and location reported by “Check connection.” The location is an estimate based on the IP address."
+  },
+  "advBrowserTip": {
+    "message": "Shows readings about your browser, device, and environment. Use it to see which values are available for comparison."
+  },
+  "advConsistencyTip": {
+    "message": "Shows the WebRTC setting and compares available timezone, language, and public IP details. Use it to see which readings agree or differ."
+  },
+  "advObservationTip": {
+    "message": "Shows whether browser queries are monitored and page notices are displayed. It also shows how the extension identifies services and stores findings."
+  },
+  "advContextTip": {
+    "message": "Compares browser readings in the main window, a background script, and an embedded window. Use it to spot differences between these browser contexts."
+  },
+  "advProxyTip": {
+    "message": "Checks whether the proxies you enter can be reached when you start the check. Results include the exit IP and its network classification."
+  },
+  "advSnapshotsTip": {
+    "message": "Saves selected readings as a snapshot in the extension. Compare two snapshots or one snapshot with the current readings."
+  },
+  "advNetFingerprintTip": {
+    "message": "Shows traits the check server observes during encrypted connection setup and HTTP/2 communication. Use it to see how your connection appears from the network side."
+  },
+  "advHeaderTip": {
+    "message": "Compares browser values read locally through JavaScript with the request headers received by the check server. Use it to spot differences between the browser and server views."
+  },
+  "advMatrixTip": {
+    "message": "Summarizes findings from the current session by website. Compare services, browser queries, and associated requests across sites."
+  },
+  "advTabsTip": {
+    "message": "Shows the page status and findings for each open tab. Use it to see which findings belong to each open page."
+  },
+  "advRawTip": {
+    "message": "Shows raw readings as structured JSON text. You can copy the data for analysis."
+  },
+  "advSettingsTip": {
+    "message": "Configure monitoring, page notices, and the servers used for manual checks. Select “Save” to apply settings changes."
+  },
+  "advThresholdsTip": {
+    "message": "Thresholds define when a finding counts, how long a check waits, or how many entries it keeps. Adjust them to tailor how findings are evaluated."
+  },
+  "thresholdGroupAlertsTip": {
+    "message": "Controls the count and color on the extension icon and the notices displayed on websites."
+  },
+  "thresholdGroupComparisonsTip": {
+    "message": "Defines what counts as a discrepancy in comparisons and when the browser indicator changes color."
+  },
+  "thresholdGroupDetectionTip": {
+    "message": "Controls how the extension detects services, evaluates browser queries, and links requests."
+  },
+  "thresholdGroupNetworkTip": {
+    "message": "Limits how long connection checks wait and how many proxies can be checked in one run."
+  },
+  "tableSignalTip": {
+    "message": "The browser or connection trait whose values are being compared."
+  },
+  "ctxColWindow": {
+    "message": "Main window"
+  },
+  "ctxColWindowTip": {
+    "message": "Shows the values a script sees in the main window of this extension page."
+  },
+  "ctxColWorker": {
+    "message": "Web worker"
+  },
+  "ctxColWorkerTip": {
+    "message": "Shows values from a script that runs in the background of this extension page. Some traits may be unavailable there."
+  },
+  "ctxColIframe": {
+    "message": "Iframe"
+  },
+  "ctxColIframeTip": {
+    "message": "Shows readings in an embedded browser window so they can be compared with the main window."
+  },
+  "tableColStatus": {
+    "message": "Status"
+  },
+  "tableCompareStatusTip": {
+    "message": "Shows whether the available readings match or differ."
+  },
+  "proxyColProxy": {
+    "message": "Proxy"
+  },
+  "proxyColProxyTip": {
+    "message": "The intermediary server you entered for the test connection."
+  },
+  "proxyColStatusTip": {
+    "message": "Shows whether the proxy was reachable. The protocol and response time appear here when available."
+  },
+  "proxyColExitIpTip": {
+    "message": "The public IP address the destination sees for the test request."
+  },
+  "proxyColLocationNetTip": {
+    "message": "Estimated location and network operator of the exit IP as reported by the IP check server."
+  },
+  "proxyColTypeTip": {
+    "message": "Shows how the check server classifies the exit IP’s network."
+  },
+  "proxyColAbuseTip": {
+    "message": "Shows whether the FFraud list contains reports for the exit IP. A report refers to the IP address."
+  },
+  "snapColBeforeTip": {
+    "message": "The saved snapshot used as the starting point for the comparison."
+  },
+  "snapColAfterTip": {
+    "message": "The second saved snapshot or the current readings used for comparison with A."
+  },
+  "hdrColJsLocalTip": {
+    "message": "Shows the value a script reads directly from your browser."
+  },
+  "hdrColHttpServerTip": {
+    "message": "Shows the corresponding request header received by the check server, such as a browser or language value."
+  },
+  "matrixColDomain": {
+    "message": "Domain"
+  },
+  "matrixColDomainTip": {
+    "message": "The page hostname under which the session findings are grouped."
+  },
+  "matrixColWafCdnTip": {
+    "message": "Shows detected web firewalls and content delivery networks. These services protect websites or deliver content."
+  },
+  "matrixColBotTip": {
+    "message": "Shows detected services that identify automated traffic."
+  },
+  "matrixColFraudTip": {
+    "message": "Shows detected services that websites use for fraud prevention."
+  },
+  "matrixColCaptchaTip": {
+    "message": "Shows detected challenge providers that websites use to distinguish human activity from automated traffic."
+  },
+  "matrixColFingerprintTip": {
+    "message": "Shows detected services that can distinguish or recognize browsers by their technical traits."
+  },
+  "matrixColQueries": {
+    "message": "Browser queries / associated requests"
+  },
+  "matrixColQueriesTip": {
+    "message": "The first number counts browser-query findings and the second counts associated requests. The association indicates a possible link."
+  },
+  "checkConnectionTip": {
+    "message": "Looks up your public IP address and network details using the configured check server. If the WebRTC check is enabled, the extension also checks the public WebRTC IP."
+  },
+  "fullScanTip": {
+    "message": "Opens the full scan on iptrustlab.com in a new tab for more detailed browser and connection checks."
+  },
+  "languageSelectTip": {
+    "message": "Selects the extension language. “Automatic” follows the browser language."
+  },
+  "copySignatureTip": {
+    "message": "Copies the profile signature to the clipboard so you can keep it for comparison."
+  },
+  "contextRerunTip": {
+    "message": "Reads browser values from the main window, web worker, and iframe again and refreshes the comparison."
+  },
+  "proxyInputTip": {
+    "message": "Enter one proxy per line in the format shown. The list is checked when you select “Check proxies.”"
+  },
+  "proxyTypeTip": {
+    "message": "Selects the connection protocol used by the proxy check. Choose “Automatic” to let the check select it."
+  },
+  "proxyMaskTip": {
+    "message": "Hides credentials in the results table. The check server still receives the entered credentials to authenticate with the proxy."
+  },
+  "proxyRunTip": {
+    "message": "Checks the proxies you entered. For reachable proxies, the table shows the exit IP."
+  },
+  "snapshotSaveTip": {
+    "message": "Saves the current readings in the extension as a snapshot for later comparison."
+  },
+  "snapshotClearTip": {
+    "message": "Deletes the snapshots saved in the extension."
+  },
+  "netFingerprintRunTip": {
+    "message": "Requests the connection fingerprint from the check server. The result includes traits of the encrypted connection and HTTP protocol."
+  },
+  "headerRunTip": {
+    "message": "Sends a request to the check server and compares the headers it receives with local browser values."
+  },
+  "matrixRefreshTip": {
+    "message": "Refreshes the site overview from the current session data."
+  },
+  "matrixCsvTip": {
+    "message": "Copies the site overview as CSV for use in a spreadsheet."
+  },
+  "matrixMdTip": {
+    "message": "Copies the site overview as a Markdown table for documents or notes."
+  },
+  "matrixClearTip": {
+    "message": "Clears the site overview for the current session."
+  },
+  "tabsRefreshTip": {
+    "message": "Refreshes the page status and findings for the currently open tabs."
+  },
+  "copyRawJsonTip": {
+    "message": "Copies the raw readings as JSON to the clipboard."
+  },
+  "settingsIpEnabledTip": {
+    "message": "Enables “Check connection” so you can manually look up your public IP and related details."
+  },
+  "settingsIpEndpointTip": {
+    "message": "The address of the check server that reports public IP details during a manual check."
+  },
+  "settingsStunEnabledTip": {
+    "message": "Adds a public WebRTC IP lookup to “Check connection” so the two public IP readings can be compared."
+  },
+  "settingsStunServerTip": {
+    "message": "The address of the STUN server that reports the public IP it sees during the optional WebRTC check."
+  },
+  "settingsProxyEndpointTip": {
+    "message": "The address of the check server that tests the proxies when you start the check."
+  },
+  "settingsSaveTip": {
+    "message": "Saves your settings changes in the extension."
+  },
+  "settingsClearSessionTip": {
+    "message": "Removes the current connection finding from session storage."
+  },
+  "popupTutorialRestartTip": {
+    "message": "Shows the popup tutorial again the next time you open the extension popup."
+  },
+  "thresholdsResetTip": {
+    "message": "Restores the default thresholds."
+  },
+  "rowPlatformTip": {
+    "message": "The platform the browser reports to scripts or through additional browser hints. Use it to compare operating system details."
+  },
+  "rowWebglRendererTip": {
+    "message": "The name of the graphics environment reported through WebGL. It may differ from other device readings."
+  },
+  "rowTouchPointsTip": {
+    "message": "Shows the maximum number of simultaneous touch points reported by the browser. Use it to compare device readings."
+  },
+  "rowCpuRamTip": {
+    "message": "Shows the number of CPU cores and an approximate amount of memory reported by the browser."
+  },
+  "rowCookiesAvailableTip": {
+    "message": "Shows whether your browser generally allows cookies. Rules for individual sites may differ."
+  },
+  "thresholdProbeCssExplain": {
+    "message": "Minimum number of layout or rendering queries within the time window for the extension to report a finding."
+  },
+  "thresholdProxyMaxBatchExplain": {
+    "message": "Maximum number of proxies you can send to the proxy check server in one run."
+  },
+  "thresholdProxyTimeoutExplain": {
+    "message": "Maximum time to wait for the proxy check server to respond during one run."
+  },
+  "popupPageHostTip": {
+    "message": "Shows which page in the current tab the page findings refer to."
+  },
+  "popupRecheckTip": {
+    "message": "Checks the current page again for known service indicators and refreshes the findings."
+  },
+  "popupDetailsToolsTip": {
+    "message": "Opens “Details & Tools” with measurements, comparisons, the log, and settings."
+  },
+  "popupSummaryTip": {
+    "message": "Summarizes the main browser and connection readings. IP details appear after the connection check."
+  },
+  "popupIpWebrtcTip": {
+    "message": "Shows the public IP of the connection and, if checked, the address reported by WebRTC."
+  },
+  "popupNetworkTip": {
+    "message": "Shows the network operator reported by the connection check."
+  },
+  "popupLocationTip": {
+    "message": "Shows the estimated location of the IP address as reported by the connection check."
+  },
+  "popupTileGridTip": {
+    "message": "The tiles show individual readings and page findings. Open a tile to see its details."
+  },
+  "popupAlertTip": {
+    "message": "Summarizes the highlighted findings. Open the corresponding tiles for details."
+  },
+  "popupCopyJsonTip": {
+    "message": "Copies the popup report to the clipboard as structured JSON data."
+  },
+  "popupCopyMdTip": {
+    "message": "Copies the popup report to the clipboard as Markdown text."
+  },
+  "btnDetailsTour": {
+    "message": "Tour this page"
+  },
+  "detailsTourButtonTip": {
+    "message": "Walks you through “Details & Tools” without running checks or changing settings."
+  },
+  "detailsTourSkip": {
+    "message": "Skip tour"
+  },
+  "detailsTourStepActions": {
+    "message": "Use these controls to check your connection or open the full scan in the lab. The language selector changes the extension language."
+  },
+  "detailsTourStepSignature": {
+    "message": "The profile signature puts selected readings into a short identifier. You can copy it for comparison."
+  },
+  "detailsTourStepConnection": {
+    "message": "After “Check connection,” this panel shows your public IP address and the reported network and location."
+  },
+  "detailsTourStepBrowser": {
+    "message": "See what your browser reports about your device, language, screen, and other traits."
+  },
+  "detailsTourStepConsistency": {
+    "message": "See whether timezone, language, and public IP readings agree in the available comparisons. This panel also shows the WebRTC setting."
+  },
+  "detailsTourStepObservation": {
+    "message": "See whether browser queries are monitored and page notices are shown. The switches are in Settings."
+  },
+  "detailsTourStepContext": {
+    "message": "Compare what the browser reports in the main window, a background script, and an embedded window. The status column highlights differences."
+  },
+  "detailsTourStepProxy": {
+    "message": "Check whether your proxies are reachable and which public IP the destination sees. The check starts when you select it."
+  },
+  "detailsTourStepSnapshots": {
+    "message": "Save a snapshot to see changes after switching profiles, for example. Compare it with another snapshot or the current readings."
+  },
+  "detailsTourStepNetFingerprint": {
+    "message": "The check server shows which traits are visible during encrypted connection setup and HTTP/2 communication."
+  },
+  "detailsTourStepHeader": {
+    "message": "Compare what the browser reports through JavaScript with the request headers received by the check server."
+  },
+  "detailsTourStepMatrix": {
+    "message": "The site overview groups findings by website. Copy the table as CSV or Markdown if you want to use the results elsewhere."
+  },
+  "detailsTourStepTabs": {
+    "message": "See the page status and detected findings for each open tab."
+  },
+  "detailsTourStepLog": {
+    "message": "The log shows findings and status changes recorded during this session in time order. You can copy or clear the list."
+  },
+  "detailsTourStepRaw": {
+    "message": "Copy the raw readings as JSON if you want to analyze them outside the extension."
+  },
+  "detailsTourStepSettings": {
+    "message": "Configure monitoring, page notices, and check servers here. You can also restart the popup tutorial from this panel."
+  },
+  "detailsTourStepThresholds": {
+    "message": "Set when the extension reports findings and how long checks wait. Each field’s help text explains which rule the value controls."
+  },
+  "tutStep6OpenFallback": {
+    "message": "To continue, open “Details & Tools” using the highlighted button."
+  },
+  "detailsStatusNoConflicts": {
+    "message": "No discrepancies"
+  },
+  "detailsStatusNetworkHint": {
+    "message": "Network flag"
+  },
+  "detailsStatusError": {
+    "message": "Error"
+  },
+  "proxyStatusReachable": {
+    "message": "Reachable"
+  },
+  "proxyStatusFailed": {
+    "message": "Check failed"
+  },
+  "proxySummaryReachable": {
+    "message": "$1 of $2 reachable"
+  },
+  "detailsStatusLocal": {
+    "message": "Local"
+  },
+  "popupPageAmpelLabel": {
+    "message": "Page status"
+  },
+  "popupPageAmpelOffOne": {
+    "message": "Status off · 1 service detected"
+  },
+  "popupPageAmpelOffMany": {
+    "message": "Status off · $1 services detected"
+  },
+  "popupPageAmpelGreen": {
+    "message": "No findings"
+  },
+  "popupPageAmpelYellow": {
+    "message": "Services detected"
+  },
+  "popupPageAmpelRed": {
+    "message": "Highlighted findings"
+  },
+  "popupPageAmpelNeutral": {
+    "message": "Protection services detected"
+  },
+  "popupPageAmpelTip": {
+    "message": "The extension icon color shows the status of this page. Its number counts detected services and browser-query findings. Detected services can still be counted when the page status is off."
+  },
+  "sessionLogHeading": {
+    "message": "Session log"
+  },
+  "sessionLogTip": {
+    "message": "Lists detected services, browser queries, associated requests, and page status changes in time order. Entries are kept temporarily in the extension."
+  },
+  "sessionLogColTime": {
+    "message": "Time"
+  },
+  "sessionLogColTimeTip": {
+    "message": "Time when the extension recorded the entry."
+  },
+  "sessionLogColPage": {
+    "message": "Page"
+  },
+  "sessionLogColPageTip": {
+    "message": "The page the finding relates to."
+  },
+  "sessionLogColFinding": {
+    "message": "Finding"
+  },
+  "sessionLogColFindingTip": {
+    "message": "Type of event detected and any available details."
+  },
+  "sessionLogEmpty": {
+    "message": "No findings have been logged in this session yet."
+  },
+  "sessionLogEventService": {
+    "message": "Service detected"
+  },
+  "sessionLogEventQuery": {
+    "message": "Browser query"
+  },
+  "sessionLogEventRequest": {
+    "message": "Associated request"
+  },
+  "sessionLogEventAmpel": {
+    "message": "Page status changed"
+  },
+  "sessionLogClear": {
+    "message": "Clear log"
+  },
+  "sessionLogClearTip": {
+    "message": "Removes existing entries from the session log."
+  },
+  "sessionLogCsvTip": {
+    "message": "Copies the session log as CSV for use in a spreadsheet."
+  },
+  "sessionLogMdTip": {
+    "message": "Copies the session log as a Markdown table for documents or notes."
+  },
+  "thresholdSessionLogLimitLabel": {
+    "message": "Maximum log entries"
+  },
+  "thresholdSessionLogLimitExplain": {
+    "message": "Maximum number of entries the session log keeps temporarily."
+  },
+  "rowPlatformLabel": {
+    "message": "Platform"
+  },
+  "rowUaChPlatformLabel": {
+    "message": "UA-CH platform"
+  },
+  "rowWebglRendererLabel": {
+    "message": "WebGL renderer"
+  },
+  "rowTouchPointsLabel": {
+    "message": "Touch points"
+  },
+  "rowCpuRamLabel": {
+    "message": "CPU / RAM"
+  },
+  "netFpColProtocol": {
+    "message": "Protocol / TLS"
+  },
+  "netFpColTlsFamily": {
+    "message": "TLS family"
+  },
+  "netFpColH2Hash": {
+    "message": "HTTP/2 hash (Akamai)"
+  },
+  "netFpColH2Fp": {
+    "message": "HTTP/2 fingerprint"
+  },
+  "netFpColH2Family": {
+    "message": "HTTP/2 family"
+  },
+  "netFpColTcpOs": {
+    "message": "TCP OS (p0f)"
+  },
+  "netFpColTcpRtt": {
+    "message": "TCP RTT"
+  },
+  "hdrRowPlatform": {
+    "message": "Platform (Sec-CH-UA)"
+  },
+  "hdrRowLanguage": {
+    "message": "Language (Accept-Language)"
+  },
+  "probeRuleCss": {
+    "message": "Layout/rendering queries in window"
+  },
+  "popupSummaryAria": {
+    "message": "Summary"
+  },
+  "popupSignalsAria": {
+    "message": "Readings and findings"
+  },
+  "popupControlsAria": {
+    "message": "Controls"
+  },
+  "sessionLogRefreshTip": {
+    "message": "Refreshes the session log from temporary session storage."
+  },
+  "snapColVs": {
+    "message": "vs."
+  },
+  "exportFieldTool": {
+    "message": "Tool"
+  },
+  "exportFieldExported": {
+    "message": "Exported"
+  },
+  "exportFieldService": {
+    "message": "Service"
+  },
+  "exportHeadingReport": {
+    "message": "IPTrustLab report"
+  }
+}

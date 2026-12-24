@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPTrustLab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../icons/logo.svg" alt="" class="brand-logo" width="22" height="22">
+      <span class="brand-name">IPTRUSTLAB</span>
+      <span id="statusDot" class="status-dot" data-state="off" tabindex="0"
+            data-i18n-aria-label="ampelAriaLabel" data-i18n-title="tableColStatus"></span>
+    </div>
+    <div class="topbar-right">
+      <span id="pageHostLabel" class="host-pill has-tip" tabindex="0" data-i18n-title="popupPageHostTip">–</span>
+      <button type="button" id="recheckTabBtn" class="mini-btn"
+              data-i18n-title="popupRecheckTip" data-i18n-aria-label="recheckBtnLabel">↻</button>
+      <button type="button" id="openOptionsBtn" class="adv-btn"
+              data-i18n="btnAdvancedMode" data-i18n-title="popupDetailsToolsTip">Details &amp; tools ↗</button>
+    </div>
+  </header>
+
+  <!-- 7-step interactive first-run tutorial overlay (positioned beside or near highlighted target, never shifts layout) -->
+  <section id="tutorialCard" class="tut-card" role="dialog" aria-live="polite" hidden>
+    <div class="tut-head">
+      <span id="tutStepCounter" class="tut-step">1 / 7</span>
+      <button type="button" id="tutSkipBtn" class="tut-skip" data-i18n="tutBtnSkip">Skip tutorial</button>
+    </div>
+    <h2 id="tutTitle" class="tut-title"></h2>
+    <p id="tutBody" class="tut-body"></p>
+    <div class="tut-actions">
+      <button type="button" id="tutBackBtn" class="act-btn act-btn--sm" data-i18n="tutBtnBack">Back</button>
+      <button type="button" id="tutNextBtn" class="act-btn act-btn--primary act-btn--sm" data-i18n="tutBtnNext">Next</button>
+    </div>
+  </section>
+
+  <!-- Always-visible page traffic light bar with legend/help -->
+  <div id="pageStatusStrip" class="page-status-strip" data-state="off" data-i18n-aria-label="pageAmpelAria">
+    <span id="pageStatusDot" class="status-dot" data-state="off" aria-hidden="true"></span>
+    <div class="page-status-copy">
+      <div class="page-status-head">
+        <span class="page-status-prefix" data-i18n="popupPageAmpelLabel">Page status</span>
+        <strong id="pageStatusLabel" class="page-status-label"></strong>
+        <span id="pageAmpelHelp" class="tip-badge" tabindex="0"
+              data-i18n-title="popupPageAmpelTip"
+              data-i18n-aria-label="popupPageAmpelTip">?</span>
+      </div>
+      <span id="pageStatusHint" class="page-status-hint" hidden></span>
+    </div>
+  </div>
+
+  <!-- Only visible when there is actual stress (yellow/red) -->
+  <div id="alertStrip" class="alert-strip" data-state="warn" tabindex="0" data-i18n-title="popupAlertTip" hidden>
+    <span id="alertText"></span>
+  </div>
+
+  <!-- Top key-value instrument table (1:1 website sidebar look) -->
+  <section class="kv-table" data-i18n-aria-label="popupSummaryAria" data-i18n-title="popupSummaryTip">
+    <div class="kv-row" tabindex="0" data-i18n-title="popupIpWebrtcTip">
+      <span class="kv-k">IP | WebRTC</span>
+      <span id="kvIpWebrtc" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="rowBrowserVersionExplain">
+      <span class="kv-k" data-i18n="kvBrowser">Browser</span>
+      <span id="kvBrowser" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="rowOsExplain">
+      <span class="kv-k" data-i18n="kvOs">OS</span>
+      <span id="kvOs" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="rowTimezoneExplain">
+      <span class="kv-k" data-i18n="kvTimezone">Timezone</span>
+      <span id="kvTimezone" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="rowLanguagesExplain">
+      <span class="kv-k" data-i18n="kvLanguage">Language</span>
+      <span id="kvLanguage" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="popupNetworkTip">
+      <span class="kv-k" data-i18n="kvNetwork">Network</span>
+      <span id="kvNetwork" class="kv-v mono">–</span>
+    </div>
+    <div class="kv-row" tabindex="0" data-i18n-title="popupLocationTip">
+      <span class="kv-k" data-i18n="kvLocation">Location</span>
+      <span id="kvLocation" class="kv-v mono">–</span>
+    </div>
+  </section>
+
+  <!-- Unified 3-column status tile grid (all connection, browser and page signals) -->
+  <section class="tiles-section" data-i18n-aria-label="popupSignalsAria" data-i18n-title="popupTileGridTip">
+    <div id="tilesGrid" class="tiles-grid"></div>
+  </section>
+
+  <!-- Expandable detail drawer when a tile is clicked -->
+  <section id="detailDrawer" class="detail-drawer" hidden>
+    <div class="detail-head">
+      <span id="detailTitle" class="detail-title" tabindex="0"></span>
+      <button type="button" id="detailCloseBtn" class="detail-close"
+              data-i18n-aria-label="btnDetailsClose" data-i18n-title="btnDetailsClose">×</button>
+    </div>
+    <div id="detailBody" class="detail-body"></div>
+  </section>
+
+  <!-- Compact 2x2 quick switches inside the Visibility frame -->
+  <fieldset id="visibilityFrame" class="visibility-frame">
+    <legend class="visibility-legend">
+      <span id="visibilityLabel" class="visibility-label" tabindex="0"
+            data-i18n="visibilityFrameLabel"
+            data-i18n-title="visibilityFrameTooltip"
+            data-i18n-aria-label="visibilityFrameTooltip">Visibility</span>
+    </legend>
+    <section class="switches-grid" data-i18n-aria-label="popupControlsAria">
+      <button type="button" id="apiCaptureToggleBtn" class="sw-btn" role="switch" aria-checked="false" data-i18n-title="apiCaptureHint">
+        <span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>
+        <span class="sw-label" data-i18n="btnApiCaptureLabel">Monitor browser queries</span>
+      </button>
+      <button type="button" id="webrtcLockBtn" class="sw-btn" role="switch" aria-checked="false" data-i18n-title="webrtcLockExplain">
+        <span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>
+        <span class="sw-label" data-i18n="btnWebrtcLockLabel">Block WebRTC leaks</span>
+      </button>
+      <button type="button" id="silentModeBtn" class="sw-btn" role="switch" aria-checked="false" data-i18n-title="settingSilentModeDesc">
+        <span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>
+        <span class="sw-label" data-i18n="settingSilentModeLabel">Show page notices</span>
+      </button>
+      <button type="button" id="redOnlyBtn" class="sw-btn sw-btn--sub" role="switch" aria-checked="false" disabled data-i18n-title="settingRedOnlyDesc">
+        <span class="sw-sub-arrow" aria-hidden="true">↳</span>
+        <span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>
+        <span class="sw-label" data-i18n="settingRedOnlyLabel">Red notices only</span>
+      </button>
+    </section>
+  </fieldset>
+
+  <!-- Bottom action buttons (website sidebar style) -->
+  <footer class="actions-bar">
+    <p id="connError" class="error-line" hidden></p>
+    <button type="button" id="checkConnectionBtn" class="act-btn act-btn--primary"
+            data-i18n="btnCheckConnection" data-i18n-title="checkConnectionTip">Check connection</button>
+    <div class="act-row">
+      <button type="button" id="fullScanWebBtn" class="act-btn act-btn--ext" data-i18n-title="fullScanTip">
+        <span class="act-btn-main" data-i18n="btnFullScanWeb">Full scan in the lab ↗</span>
+        <span class="act-btn-sub" data-i18n="btnFullScanWebSub">iptrustlab.com · New tab</span>
+      </button>
+      <button type="button" id="exportJsonBtn" class="act-btn act-btn--sm"
+              data-i18n="btnExportJson" data-i18n-title="popupCopyJsonTip">JSON</button>
+      <button type="button" id="exportMdBtn" class="act-btn act-btn--sm"
+              data-i18n="btnExportMd" data-i18n-title="popupCopyMdTip">MD</button>
+    </div>
+    <span id="exportFeedback" class="export-fb" hidden></span>
+  </footer>
+
+  <!-- Keyboard-accessible floating tooltip -->
+  <div id="focusTooltip" class="focus-tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

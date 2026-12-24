@@ -1,0 +1,173 @@
+:root {
+  color-scheme: dark;
+  --bg: #10191c;
+  --panel: #192529;
+  --panel-alt: #141f23;
+  --text: #ebefeb;
+  --muted: #a9b9b7;
+  --mint: #51e2b8;
+  --line: #28393e;
+  --ok-bg: rgba(81, 226, 184, 0.11);
+  --ok-border: rgba(81, 226, 184, 0.42);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.screen {
+  width: 100%;
+  max-width: 680px;
+}
+
+.welcome-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 26px 28px;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-logo { display: block; border-radius: 9px; }
+
+.welcome-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.welcome-claim {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--mint);
+}
+
+.lang-select {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+}
+
+/* Bold Zero-Tracking Banner */
+.privacy-banner {
+  margin: 18px 0;
+  padding: 14px 16px;
+  background: var(--ok-bg);
+  border: 1px solid var(--ok-border);
+  border-left: 4px solid var(--mint);
+  border-radius: 7px;
+}
+
+.privacy-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--mint);
+  letter-spacing: 0.01em;
+}
+
+.privacy-body {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Feature grid */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 620px) {
+  .feature-grid { grid-template-columns: 1fr; }
+}
+
+.feat {
+  background: var(--panel-alt);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 13px 14px;
+}
+
+.feat h2 {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.feat p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.philosophy {
+  margin: 16px 0 0;
+  font-size: 12px;
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  color: var(--muted);
+}
+
+.action-row {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-secondary, .btn-understood {
+  appearance: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: var(--panel-alt);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+.btn-secondary:hover { border-color: var(--mint); color: var(--mint); }
+
+.btn-understood {
+  background: var(--mint);
+  color: #10191c;
+  border: 1px solid var(--mint);
+}
+.btn-understood:hover { filter: brightness(1.07); }

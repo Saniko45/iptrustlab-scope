@@ -1,0 +1,1694 @@
+{
+  "extName": {
+    "message": "IPTrustLab Scope"
+  },
+  "extDescription": {
+    "message": "Beobachten Sie Browser-Signale und Webseiten-Aktivität. Prüfen Sie Ihre Verbindung auf Wunsch und schränken Sie WebRTC optional ein."
+  },
+  "actionTitle": {
+    "message": "IPTrustLab Scope – Befunde ansehen"
+  },
+  "ampelAriaLabel": {
+    "message": "Ampel-Statusanzeige (nur aus Widersprüchen abgeleitet)"
+  },
+  "ampelNotCheckable": {
+    "message": "Nicht prüfbar"
+  },
+  "ampelContradictionsFound": {
+    "message": "Widersprüche gefunden"
+  },
+  "headerTabPrefix": {
+    "message": "Tab"
+  },
+  "btnCheckConnection": {
+    "message": "Verbindung prüfen"
+  },
+  "btnCheckingConnection": {
+    "message": "Wird geprüft…"
+  },
+  "hintNoEndpointConfigured": {
+    "message": "Kein Endpunkt eingetragen"
+  },
+  "hintEndpointDisabled": {
+    "message": "In Einstellungen abgeschaltet"
+  },
+  "connMetaCheckedAt": {
+    "message": "Zuletzt geprüft (nur Sitzungsspeicher):"
+  },
+  "connErrorTimeout": {
+    "message": "Abfrage abgebrochen: Zeitlimit überschritten."
+  },
+  "connErrorHttp": {
+    "message": "Endpunkt antwortete mit HTTP-Fehlerstatus:"
+  },
+  "connErrorJson": {
+    "message": "Endpunkt lieferte kein gültiges JSON-Objekt."
+  },
+  "connErrorNetworkOrCors": {
+    "message": "Endpunkt nicht erreichbar oder CORS-Header (Access-Control-Allow-Origin) fehlt."
+  },
+  "statusNotCheckable": {
+    "message": "nicht prüfbar"
+  },
+  "statusNotChecked": {
+    "message": "nicht geprüft"
+  },
+  "statusNoContradiction": {
+    "message": "Kein Widerspruch"
+  },
+  "statusContradiction": {
+    "message": "Widerspruch erkannt"
+  },
+  "rowBrowserVersionLabel": {
+    "message": "Browser & Version"
+  },
+  "rowBrowserVersionExplain": {
+    "message": "Zeigt Browsername und Version, soweit sie der Browser meldet. Websites können ähnliche Angaben abfragen."
+  },
+  "rowOsLabel": {
+    "message": "Betriebssystem"
+  },
+  "rowOsExplain": {
+    "message": "Zeigt Angaben zum Betriebssystem aus verschiedenen Browserquellen. Unterschiede können beim Vergleich auffallen."
+  },
+  "rowLanguagesLabel": {
+    "message": "Sprache(n)"
+  },
+  "rowLanguagesExplain": {
+    "message": "Zeigt Ihre Hauptsprache oder die Liste der vom Browser gemeldeten Sprachen. Die Reihenfolge zeigt Ihre Sprachpräferenzen."
+  },
+  "rowTimezoneLabel": {
+    "message": "Zeitzone"
+  },
+  "rowTimezoneExplain": {
+    "message": "Zeigt die Zeitzone Ihres Browsers. Für den Verbindungsvergleich dient sie als Gegenstück zur geschätzten IP-Zeitzone."
+  },
+  "rowScreenWindowLabel": {
+    "message": "Bildschirm & Fenster"
+  },
+  "rowScreenWindowExplain": {
+    "message": "Zeigt die vom Browser gemeldete Bildschirmgröße und Skalierung. Diese Werte können Teil eines Browserprofils sein."
+  },
+  "rowHardwareCoresLabel": {
+    "message": "Hardware-Kerne"
+  },
+  "rowHardwareCoresExplain": {
+    "message": "Zeigt, wie viele logische Prozessorkerne der Browser für Webinhalte meldet."
+  },
+  "rowDeviceMemoryLabel": {
+    "message": "Speicherangabe"
+  },
+  "rowDeviceMemoryExplain": {
+    "message": "navigator.deviceMemory gibt den Arbeitsspeicher nur grob gerundet aus und ist in Chromium-Browsern standardmäßig auf maximal 8 GB gedeckelt."
+  },
+  "rowPrivacySignalsLabel": {
+    "message": "Do Not Track / Global Privacy Control"
+  },
+  "rowPrivacySignalsExplain": {
+    "message": "Do Not Track (DNT) und Global Privacy Control (GPC) teilen Websites Datenschutzeinstellungen Ihres Browsers mit. Ob eine Website sie berücksichtigt, geht aus der Anzeige nicht hervor."
+  },
+  "rowWebrtcPolicyLabel": {
+    "message": "WebRTC-Einstellung (chrome.privacy)"
+  },
+  "rowWebrtcPolicyExplain": {
+    "message": "Zeigt, welche Netzwege Ihr Browser für WebRTC-Verbindungen zulässt. WebRTC wird zum Beispiel für Videogespräche verwendet."
+  },
+  "rowLocalIceLabel": {
+    "message": "Lokale ICE-Kandidaten (ohne STUN)"
+  },
+  "rowLocalIceExplain": {
+    "message": "Prüft rein lokal (iceServers: [], kein Netzwerkverkehr), ob Ihr Browser lokale IP-Adressen in WebRTC durch zufällige .local-Adressen (mDNS-Verschleierung) ersetzt."
+  },
+  "rowThirdPartyCookiesLabel": {
+    "message": "Cookies von Drittanbietern"
+  },
+  "rowThirdPartyCookiesExplain": {
+    "message": "Zeigt die über chrome.privacy abfragbare globale Browser-Einstellung für Drittanbieter-Cookies. Seitenspezifische Schutzfunktionen (wie Brave Shields) können Drittanbieter-Cookies zusätzlich pro Seite blockieren."
+  },
+  "rowConnIpCountryLabel": {
+    "message": "IP-Adresse & Land"
+  },
+  "rowConnIpCountryExplain": {
+    "message": "Zeigt die öffentliche IP-Adresse oder ihren geschätzten Standort laut eingestelltem IP-Prüfserver."
+  },
+  "rowConnIspLabel": {
+    "message": "Netzbetreiber / ASN"
+  },
+  "rowConnIspExplain": {
+    "message": "Zeigt den Netzbetreiber oder die Nummer seines Netzes (ASN) laut IP-Prüfserver."
+  },
+  "rowConnFlagsLabel": {
+    "message": "VPN / Proxy / Rechenzentrum-Hinweis"
+  },
+  "rowConnFlagsExplain": {
+    "message": "Zeigt, ob der Prüfserver die IP einem VPN-, Proxy-, Tor- oder Rechenzentrumsnetz zuordnet. Die Zuordnung beschreibt das Netz."
+  },
+  "rowCmpTimezoneLabel": {
+    "message": "Vergleich: Zeitzone (Browser vs. IP)"
+  },
+  "rowCmpTimezoneExplain": {
+    "message": "Vergleicht die Browser-Zeitzone mit der geschätzten Zeitzone zur öffentlichen IP. Die Schwellwerte bestimmen, wann sie als unterschiedlich gelten."
+  },
+  "rowCmpLanguageLabel": {
+    "message": "Vergleich: Sprache vs. Land"
+  },
+  "rowCmpLanguageExplain": {
+    "message": "Vergleicht Browsersprachen mit den Sprachen, die dem geschätzten IP-Land zugeordnet sind. Eine Abweichung kann etwa durch Ihre Sprachwahl entstehen."
+  },
+  "rowCmpWebrtcLabel": {
+    "message": "Vergleich: WebRTC-IP (STUN) vs. Verbindung"
+  },
+  "rowCmpWebrtcExplain": {
+    "message": "Vergleicht die öffentliche WebRTC-IP aus der optionalen STUN-Prüfung mit der öffentlichen IP aus der Verbindungsprüfung, wenn beide vergleichbar sind."
+  },
+  "valPrimaryPrefix": {
+    "message": "Primär"
+  },
+  "valListPrefix": {
+    "message": "Liste"
+  },
+  "valScreenPrefix": {
+    "message": "Bildschirm"
+  },
+  "valAvailPrefix": {
+    "message": "verfügb."
+  },
+  "valWindowPrefix": {
+    "message": "Fenster"
+  },
+  "valBitSuffix": {
+    "message": "Bit"
+  },
+  "valLogicalCores": {
+    "message": "logische Kerne"
+  },
+  "valMemoryCapHint": {
+    "message": "(API-Obergrenze 8 GB)"
+  },
+  "valDntEnabled": {
+    "message": "aktiv (1)"
+  },
+  "valDntDisabled": {
+    "message": "abgelehnt (0)"
+  },
+  "valDntUnset": {
+    "message": "nicht gesetzt"
+  },
+  "valGpcEnabled": {
+    "message": "aktiv"
+  },
+  "valGpcDisabled": {
+    "message": "inaktiv"
+  },
+  "valGpcUnsupported": {
+    "message": "nicht gesetzt"
+  },
+  "valWebrtcDefault": {
+    "message": "Standard – alle Schnittstellen (default)"
+  },
+  "valWebrtcPubPriv": {
+    "message": "Öffentliche & private Schnittstellen"
+  },
+  "valWebrtcPubOnly": {
+    "message": "Nur öffentliche Schnittstelle"
+  },
+  "valWebrtcDisableUdp": {
+    "message": "Kein unproxied UDP (strikt)"
+  },
+  "valIceMdnsOnly": {
+    "message": "mDNS-Verschleierung aktiv (nur .local)"
+  },
+  "valIceMdnsPartial": {
+    "message": "mDNS teilweise aktiv (.local + offene IP)"
+  },
+  "valIceOpenIp": {
+    "message": "mDNS nicht aktiv (lokale IP sichtbar)"
+  },
+  "valIceNoCandidates": {
+    "message": "Keine Kandidaten ausgegeben (unterdrückt)"
+  },
+  "valCandidatesUnit": {
+    "message": "Kandidaten"
+  },
+  "valCookiesAllowed": {
+    "message": "Erlaubt (globale Einstellung)"
+  },
+  "valCookiesBlocked": {
+    "message": "Blockiert"
+  },
+  "valAllCookiesDisabled": {
+    "message": "Blockiert (alle Cookies deaktiviert)"
+  },
+  "valControlledByExtension": {
+    "message": "durch Erweiterung gesteuert"
+  },
+  "valBraveShieldsNote": {
+    "message": "Brave Shields regelt Seiten separat"
+  },
+  "valFlagVpn": {
+    "message": "VPN"
+  },
+  "valFlagProxy": {
+    "message": "Proxy"
+  },
+  "valFlagTor": {
+    "message": "Tor"
+  },
+  "valFlagDatacenter": {
+    "message": "Rechenzentrum"
+  },
+  "valWebrtcDifferentIp": {
+    "message": "andere IP als Ihre Verbindung"
+  },
+  "valWebrtcSameIp": {
+    "message": "identisch mit Ihrer Verbindung"
+  },
+  "valWebrtcNoPublicIp": {
+    "message": "Keine öffentliche IP über WebRTC sichtbar"
+  },
+  "settingLanguageLabel": {
+    "message": "Sprache der Oberfläche"
+  },
+  "settingLanguageAuto": {
+    "message": "Automatisch (Browser-Sprache)"
+  },
+  "settingLanguageDe": {
+    "message": "Deutsch"
+  },
+  "settingLanguageEn": {
+    "message": "English"
+  },
+  "settingIpEnabledLabel": {
+    "message": "Manuelle Verbindungsprüfung aktivieren (jederzeit abschaltbar)"
+  },
+  "settingIpUrlLabel": {
+    "message": "IP-Endpunkt"
+  },
+  "settingIpUrlPlaceholder": {
+    "message": "https://iptrustlab.com/api/ip.php"
+  },
+  "settingStunEnabledLabel": {
+    "message": "Optional: WebRTC-STUN-Prüfung im selben Knopfdruck ausführen"
+  },
+  "settingStunUrlLabel": {
+    "message": "STUN-Server"
+  },
+  "settingStunUrlPlaceholder": {
+    "message": "stun:130.162.57.91:3478"
+  },
+  "settingIpSaveBtn": {
+    "message": "Speichern"
+  },
+  "settingResetSessionBtn": {
+    "message": "Sitzungsbefund leeren"
+  },
+  "settingIpSavedFeedback": {
+    "message": "Einstellungen lokal gespeichert."
+  },
+  "settingSessionClearedFeedback": {
+    "message": "Flüchtiger Verbindungsbefund aus dem Sitzungsspeicher entfernt."
+  },
+  "settingIpUrlInvalidFeedback": {
+    "message": "Bitte IP-Endpunkt leer lassen oder eine gültige HTTP(S)-URL angeben."
+  },
+  "settingStunUrlInvalidFeedback": {
+    "message": "Bitte STUN-Server leer lassen oder im Format stun:host:port bzw. stuns:host:port angeben."
+  },
+  "settingIpHint": {
+    "message": "Es gibt keine automatischen Verbindungen im Hintergrund: Eine Abfrage an Ihren Endpunkt (und optional Ihren STUN-Server) startet ausschließlich, wenn Sie oben auf „Verbindung prüfen“ klicken."
+  },
+  "thresholdsHeading": {
+    "message": "Offene Schwellenwerte & Regeln (config/thresholds.js)"
+  },
+  "thresholdsIntro": {
+    "message": "Alle Grenzwerte und Vergleichsregeln stehen offen in config/thresholds.js. Es gibt keine versteckten Filter oder Limits."
+  },
+  "thresholdAmpelYellowLabel": {
+    "message": "Gelbe Ampel ab Widersprüchen"
+  },
+  "thresholdAmpelYellowExplain": {
+    "message": "Ab so vielen Widersprüchen zeigt die Ampel für Browser und Verbindung Gelb."
+  },
+  "thresholdAmpelRedLabel": {
+    "message": "Rote Ampel ab Widersprüchen"
+  },
+  "thresholdAmpelRedExplain": {
+    "message": "Ab so vielen Widersprüchen zeigt die Ampel für Browser und Verbindung Rot."
+  },
+  "thresholdTzDiffLabel": {
+    "message": "Erlaubte UTC-Abweichung Zeitzone (Min.)"
+  },
+  "thresholdTzDiffExplain": {
+    "message": "Größter erlaubter Unterschied in Minuten zwischen der Browser- und der IP-Zeitzone, jeweils gemessen als Abstand zur Weltzeit (UTC)."
+  },
+  "thresholdTzExactIdLabel": {
+    "message": "Exakte IANA-Zeitzone erforderlich"
+  },
+  "thresholdTzExactIdExplain": {
+    "message": "Wenn diese Regel aktiv ist, muss auch der Zeitzonenname übereinstimmen. Zwei unterschiedliche Zeitzonennamen zählen dann selbst bei gleichem UTC-Versatz als Abweichung."
+  },
+  "thresholdPrimaryLangOnlyLabel": {
+    "message": "Sprachvergleich nur mit Primärsprache"
+  },
+  "thresholdPrimaryLangOnlyExplain": {
+    "message": "Wenn diese Regel aktiv ist, wird nur die Hauptsprache des Browsers mit den Sprachen des geschätzten IP-Landes verglichen."
+  },
+  "thresholdLocalIceTimeoutLabel": {
+    "message": "Zeitlimit lokale ICE-Prüfung ohne STUN (ms)"
+  },
+  "thresholdLocalIceTimeoutExplain": {
+    "message": "Maximale Wartezeit zum lokalen Sammeln der Adressangaben, die der Browser für WebRTC-Verbindungen vorschlägt."
+  },
+  "thresholdStunTimeoutLabel": {
+    "message": "Zeitlimit optionale STUN-Prüfung (ms)"
+  },
+  "thresholdStunTimeoutExplain": {
+    "message": "Maximale Wartezeit für die optionale Ermittlung der öffentlichen WebRTC-IP über den STUN-Server."
+  },
+  "thresholdIpTimeoutLabel": {
+    "message": "Zeitlimit manuelle Endpunkt-Abfrage (ms)"
+  },
+  "thresholdIpTimeoutExplain": {
+    "message": "Maximale Wartezeit auf die Antwort des eingestellten IP-Prüfservers bei „Verbindung prüfen“."
+  },
+  "thresholdMaxBadgeLabel": {
+    "message": "Anzeigegrenze im Toolbar-Badge"
+  },
+  "thresholdMaxBadgeExplain": {
+    "message": "Obergrenze für die Zahl am Erweiterungssymbol. Bei mehr Befunden erscheint ein Pluszeichen, zum Beispiel „99+“."
+  },
+  "valWebrtcOtherFamily": {
+    "message": "Nur andere IP-Version sichtbar (z. B. IPv6 statt IPv4) – kein Vergleich möglich, kein Widerspruch"
+  },
+  "valAlsoOtherFamily": {
+    "message": "Zusätzlich andere IP-Version (nicht verglichen):"
+  },
+  "valFlagNone": {
+    "message": "Kein Hinweis"
+  },
+  "valFlagsNotProvided": {
+    "message": "Vom Endpunkt nicht geliefert"
+  },
+  "recheckBtnLabel": {
+    "message": "Seite erneut prüfen"
+  },
+  "pageNoteUncheckable": {
+    "message": "Diese Seite kann technisch nicht beobachtet werden (z. B. interne Browser-Seite wie chrome:// oder brave://, Web Store oder lokale Datei ohne Dateizugriff)."
+  },
+  "categoryLabelPrefix": {
+    "message": "Kategorie:"
+  },
+  "categoryFingerprinting": {
+    "message": "Fingerprinting"
+  },
+  "categoryBotDetection": {
+    "message": "Bot-Erkennung"
+  },
+  "categoryFraudPrevention": {
+    "message": "Betrugsprävention"
+  },
+  "categoryCaptcha": {
+    "message": "CAPTCHA"
+  },
+  "confidenceLabelPrefix": {
+    "message": "Sicherheit:"
+  },
+  "confidenceCertain": {
+    "message": "sicher"
+  },
+  "confidenceProbable": {
+    "message": "wahrscheinlich"
+  },
+  "reasonsHeading": {
+    "message": "Erkennungsgrund:"
+  },
+  "reasonTypeScriptDomain": {
+    "message": "Script-Domain"
+  },
+  "reasonTypeUrlPattern": {
+    "message": "URL-Muster"
+  },
+  "reasonTypeGlobalObject": {
+    "message": "Globales Objekt"
+  },
+  "reasonTypeCookie": {
+    "message": "Cookie"
+  },
+  "reasonFirstPartySuffix": {
+    "message": "(eigene Domain/Subdomain)"
+  },
+  "reasonUnconfirmedBadge": {
+    "message": "unbestätigt"
+  },
+  "thresholdYellowLabel": {
+    "message": "Gelbes Badge ab Anbietern"
+  },
+  "thresholdYellowExplain": {
+    "message": "Ab dieser Zahl von Diensten, die für die Seitenampel zählen, wird das Erweiterungssymbol gelb. Reine CAPTCHA- und Firewall/CDN-Befunde zählen dabei nicht mit."
+  },
+  "thresholdRedLabel": {
+    "message": "Rotes Badge ab Anbietern"
+  },
+  "thresholdRedExplain": {
+    "message": "Ab dieser Zahl von Diensten, die für die Seitenampel zählen, wird das Erweiterungssymbol rot. Erkannte Browser-Abfragen oder zugeordnete Anfragen können bei laufender Beobachtung ebenfalls Rot auslösen."
+  },
+  "thresholdCertainLabel": {
+    "message": "Einstufung „sicher“ ab Merkmalen"
+  },
+  "thresholdCertainExplain": {
+    "message": "Mindestzahl unterschiedlicher Merkmale, ab der ein Dienstbefund als „sicher“ eingestuft wird. Darunter gilt der Befund als „wahrscheinlich“."
+  },
+  "thresholdLateScanLabel": {
+    "message": "Nachprüfung nach Seitenaufbau (ms)"
+  },
+  "thresholdLateScanExplain": {
+    "message": "Wartezeit bis zur einmaligen Nachprüfung auf Merkmale, die eine Website erst später bereitstellt."
+  },
+  "thresholdDebounceLabel": {
+    "message": "DOM-Entprellzeit bei Nachladen (ms)"
+  },
+  "thresholdDebounceExplain": {
+    "message": "Wartezeit, mit der neu eingefügte Skripte und eingebettete Fenster zur Prüfung gebündelt werden."
+  },
+  "pageUnconfirmedHint": {
+    "message": "„unbestätigt“ = Merkmal stammt aus Feldbeobachtungen, nicht aus öffentlicher Herstellerdoku. Fahren Sie mit der Maus über einen Grund, um die Quelle zu sehen."
+  },
+  "categoryWafCdn": {
+    "message": "Firewall/CDN"
+  },
+  "probeScriptLabel": {
+    "message": "Skript"
+  },
+  "probeScriptUnknown": {
+    "message": "Unbekanntes Skript / Inline"
+  },
+  "probeCategoriesHeading": {
+    "message": "Abgetastete Kategorien:"
+  },
+  "probeRulesHeading": {
+    "message": "Auslösende Regel:"
+  },
+  "probeRuleDistinct": {
+    "message": "Verschiedene Kategorien im Zeitfenster"
+  },
+  "probeRuleStrong": {
+    "message": "Starke Kategorien im Zeitfenster"
+  },
+  "probeRuleFonts": {
+    "message": "Schriftarten-Abfragen im Zeitfenster"
+  },
+  "sentToBasisSameScript": {
+    "message": "gleiches Skript"
+  },
+  "sentToBasisTemporal": {
+    "message": "zeitlich vermutet"
+  },
+  "thresholdProbeWindowLabel": {
+    "message": "Zeitfenster Abtast-Auswertung (ms)"
+  },
+  "thresholdProbeWindowExplain": {
+    "message": "Gleitendes Zeitfenster, in dem Browser-Abfragen gemeinsam als Muster bewertet werden."
+  },
+  "thresholdProbeDistinctLabel": {
+    "message": "Mindestanzahl verschiedener Kategorien"
+  },
+  "thresholdProbeDistinctExplain": {
+    "message": "Mindestzahl verschiedener Kategorien im Zeitfenster, ab der ein Muster von Browser-Abfragen als Befund zählt."
+  },
+  "thresholdProbeStrongCatsLabel": {
+    "message": "Starke Fingerprinting-Kategorien"
+  },
+  "thresholdProbeStrongCatsExplain": {
+    "message": "Kategorien von Browser-Abfragen, die für eine eigene Fingerprinting-Regel besonders gewichtet werden."
+  },
+  "thresholdProbeStrongMinLabel": {
+    "message": "Mindestanzahl starker Kategorien"
+  },
+  "thresholdProbeStrongMinExplain": {
+    "message": "Mindestzahl verschiedener besonders gewichteter Kategorien im Zeitfenster, ab der ein Muster als Befund zählt."
+  },
+  "thresholdProbeFontsLabel": {
+    "message": "Mindestanzahl Schriftarten-Abfragen"
+  },
+  "thresholdProbeFontsExplain": {
+    "message": "Mindestzahl von Schriftarten-Abfragen im Zeitfenster, ab der die Erweiterung einen Befund meldet."
+  },
+  "thresholdCorrelateWindowLabel": {
+    "message": "Zeitfenster Anfrage-Zuordnung (ms)"
+  },
+  "thresholdCorrelateWindowExplain": {
+    "message": "Zeit nach der letzten Browser-Abfrage eines Befunds, in der eine ausgehende Anfrage mit Nutzdaten zeitlich zugeordnet werden kann."
+  },
+  "thresholdBatchIntervalLabel": {
+    "message": "Bündelungs-Intervall in der Seite (ms)"
+  },
+  "thresholdBatchIntervalExplain": {
+    "message": "Zeitabstand, in dem die Erweiterung beobachtete Browser-Abfragen gebündelt entgegennimmt."
+  },
+  "thresholdAsyncStackLimitLabel": {
+    "message": "Max. frische Stacks pro API (asynchron)"
+  },
+  "thresholdAsyncStackLimitExplain": {
+    "message": "Begrenzt, wie oft die Erweiterung je Browser-Schnittstelle den Aufrufweg in zeitversetzten Skripten ermittelt. Danach zählt sie die Aufrufe weiter, gegebenenfalls ohne Skriptzuordnung."
+  },
+  "thresholdStackCacheLimitLabel": {
+    "message": "Max. zwischengespeicherte Stacks pro Frame"
+  },
+  "thresholdStackCacheLimitExplain": {
+    "message": "Höchstzahl der zwischengespeicherten Zuordnungen von Browser-Schnittstellen zu Skripten pro Haupt- oder eingebettetem Fenster."
+  },
+  "thresholdMaxProbeBatchesLabel": {
+    "message": "Max. gespeicherte Abtast-Bündel pro Tab"
+  },
+  "thresholdMaxProbeBatchesExplain": {
+    "message": "Höchstzahl gebündelter Browser-Abfragen, die pro Tab vorübergehend für die Auswertung behalten werden."
+  },
+  "thresholdMaxRequestsLabel": {
+    "message": "Max. gespeicherte Anfrage-Metadaten pro Tab"
+  },
+  "thresholdMaxRequestsExplain": {
+    "message": "Höchstzahl ausgehender Anfragen, deren Eckdaten pro Tab vorübergehend für die Zuordnung behalten werden."
+  },
+  "pageAmpelAria": {
+    "message": "Ampel für diese Seite"
+  },
+  "pageHeroOnlyProtection": {
+    "message": "Diese Seite nutzt nur einen Sicherheitsdienst"
+  },
+  "pageHeroClean": {
+    "message": "Nichts Auffälliges auf dieser Seite"
+  },
+  "pageHostLocalFile": {
+    "message": "Lokale Datei"
+  },
+  "sentMethodSizeLabel": {
+    "message": "Anfrage"
+  },
+  "sentExplainSameScript": {
+    "message": "Das abtastende Skript selbst hat diese Anfrage ausgelöst."
+  },
+  "sentExplainTemporal": {
+    "message": "Anfrage mit Nutzdaten kurz nach dem Abtasten gesendet."
+  },
+  "toastVendorDetected": {
+    "message": "{name} erkannt ({category})"
+  },
+  "toastProbingAttempt": {
+    "message": "{actor} erstellt einen Fingerabdruck: prüft {categories}"
+  },
+  "toastDataSent": {
+    "message": "Daten an {host} gesendet"
+  },
+  "toastActorThisPage": {
+    "message": "Diese Seite"
+  },
+  "toastListAnd": {
+    "message": "und"
+  },
+  "toastMoreCategories": {
+    "message": "{n} weitere"
+  },
+  "toastMoreFindingsOne": {
+    "message": "(+1 weiterer Befund)"
+  },
+  "toastMoreFindingsMany": {
+    "message": "(+{n} weitere Befunde)"
+  },
+  "toastCloseAria": {
+    "message": "Hinweis schließen"
+  },
+  "probeCatCanvas": {
+    "message": "wie Ihr Browser Bilder zeichnet (Canvas)"
+  },
+  "probeCatWebgl": {
+    "message": "Ihre Grafikkarte (WebGL)"
+  },
+  "probeCatAudio": {
+    "message": "Ihren Ton-Chip (Audio)"
+  },
+  "probeCatFonts": {
+    "message": "Ihre installierten Schriften (Fonts)"
+  },
+  "probeCatNavigator": {
+    "message": "Gerätedaten wie Prozessor und Speicher (Navigator)"
+  },
+  "probeCatScreen": {
+    "message": "Ihre Bildschirmgröße (Screen)"
+  },
+  "probeCatIntl": {
+    "message": "Sprache und Zeitzone (Intl)"
+  },
+  "probeCatMedia": {
+    "message": "Kamera- und Mikrofonliste (Media)"
+  },
+  "probeCatWebrtc": {
+    "message": "Ihre Netzwerkverbindung (WebRTC)"
+  },
+  "probeCatSpeech": {
+    "message": "Ihre Sprachausgabe (Speech)"
+  },
+  "probeCatExtensions": {
+    "message": "installierte Browser-Erweiterungen (Extensions)"
+  },
+  "probeCatCss": {
+    "message": "Schrift- und Darstellungsabfragen (DOM/CSS)"
+  },
+  "optionsPageTitle": {
+    "message": "IPTrustLab – Details & Tools"
+  },
+  "settingSilentModeLabel": {
+    "message": "Seitenhinweise anzeigen"
+  },
+  "settingSilentModeDesc": {
+    "message": "Blendet neue Befunde kurz auf der Webseite ein. Ausgeschaltet bleiben alle Befunde weiterhin in der Erweiterung sichtbar."
+  },
+  "settingRedOnlyLabel": {
+    "message": "Nur rote Hinweise"
+  },
+  "settingRedOnlyDesc": {
+    "message": "Unteroption: zeigt nur rote Fingerprinting-Hinweise, wenn „Seitenhinweise anzeigen“ eingeschaltet ist."
+  },
+  "thresholdToastGroupLabel": {
+    "message": "Zusammenfassen neuer Hinweise (ms)"
+  },
+  "thresholdToastGroupExplain": {
+    "message": "Zeitfenster, in dem neue Befunde zu einem gemeinsamen Seitenhinweis gebündelt werden."
+  },
+  "thresholdToastDurationLabel": {
+    "message": "Anzeigedauer eines Hinweises (ms)"
+  },
+  "thresholdToastDurationExplain": {
+    "message": "So lange bleibt ein Seitenhinweis sichtbar. Solange der Mauszeiger darauf ruht, läuft die Zeit nicht weiter."
+  },
+  "thresholdToastMaxVisibleLabel": {
+    "message": "Max. gleichzeitig sichtbare Hinweise"
+  },
+  "thresholdToastMaxVisibleExplain": {
+    "message": "Höchstzahl der Seitenhinweise, die gleichzeitig sichtbar sind."
+  },
+  "welcomeHeading": {
+    "message": "IPTrustLab ist startklar"
+  },
+  "welcomeUnderstoodBtn": {
+    "message": "Loslegen"
+  },
+  "btnDetailsClose": {
+    "message": "Details schließen"
+  },
+  "btnWebrtcLockLabel": {
+    "message": "WebRTC sperren"
+  },
+  "webrtcLockExplain": {
+    "message": "Schränkt direkte WebRTC-Verbindungen am Proxy vorbei ein („WebRTC sperren“); garantiert keinen Schutz vor allen IP-Leaks."
+  },
+  "btnFullScanWeb": {
+    "message": "Vollscan im Labor ↗"
+  },
+  "btnFullScanWebSub": {
+    "message": "iptrustlab.com · Neuer Tab"
+  },
+  "btnApiCaptureLabel": {
+    "message": "Browser-Abfragen beobachten"
+  },
+  "apiCaptureHint": {
+    "message": "Zeigt, wenn Seitenskripte Browser-Merkmale abfragen (Fingerprinting); die Website kann diese Beobachtung möglicherweise erkennen."
+  },
+  "btnExportJson": {
+    "message": "JSON kopieren"
+  },
+  "btnExportMd": {
+    "message": "MD kopieren"
+  },
+  "exportCopiedFeedback": {
+    "message": "Kopiert ✓"
+  },
+  "reasonTypeResponseHeader": {
+    "message": "Response-Header"
+  },
+  "btnAdvancedMode": {
+    "message": "Details & Tools ↗"
+  },
+  "advBadgeLabel": {
+    "message": "DETAILS & TOOLS"
+  },
+  "advConnPanelTitle": {
+    "message": "VERBINDUNG & IP"
+  },
+  "advBrowserPanelTitle": {
+    "message": "BROWSER & GERÄT"
+  },
+  "advWebrtcPanelTitle": {
+    "message": "ÜBEREINSTIMMUNG DER VERBINDUNG"
+  },
+  "advStatusPanelTitle": {
+    "message": "DATENSCHUTZ & BEOBACHTUNG"
+  },
+  "advTabsPanelTitle": {
+    "message": "BEFUNDE IN OFFENEN TABS"
+  },
+  "advSignalsTitle": {
+    "message": "ROHMESSWERTE (JSON)"
+  },
+  "advSettingsHeading": {
+    "message": "EINSTELLUNGEN"
+  },
+  "btnResetDefaults": {
+    "message": "Zurücksetzen"
+  },
+  "thrGroupAlerts": {
+    "message": "Symbol & Seitenhinweise"
+  },
+  "thrGroupComparisons": {
+    "message": "Widersprüche & Vergleiche"
+  },
+  "thrGroupDetection": {
+    "message": "Detektor & Browser-Abfragen beobachten"
+  },
+  "thrGroupNetwork": {
+    "message": "Netzwerk- & WebRTC-Timeouts"
+  },
+  "kvBrowser": {
+    "message": "Browser"
+  },
+  "kvOs": {
+    "message": "System"
+  },
+  "kvTimezone": {
+    "message": "Zeitzone"
+  },
+  "kvLanguage": {
+    "message": "Sprache"
+  },
+  "kvNetwork": {
+    "message": "Netzwerk"
+  },
+  "kvLocation": {
+    "message": "Standort"
+  },
+  "tileNotCheckedTitle": {
+    "message": "Noch nicht geprüft"
+  },
+  "tileClickCheckHint": {
+    "message": "Klicken Sie unten auf Verbindung prüfen."
+  },
+  "vpnFlagDetected": {
+    "message": "Netzwerkhinweis (VPN / Proxy / Tor / Rechenzentrum)"
+  },
+  "vpnFlagNone": {
+    "message": "Keine Netzwerkhinweise"
+  },
+  "webrtcPolicyLabel": {
+    "message": "WebRTC-Richtlinie"
+  },
+  "webrtcStunLabel": {
+    "message": "WebRTC-STUN"
+  },
+  "tileMismatchLabel": {
+    "message": "Widerspruch"
+  },
+  "tileScreenLabel": {
+    "message": "Bildschirm"
+  },
+  "tileHardwareLabel": {
+    "message": "Hardware"
+  },
+  "noneDetected": {
+    "message": "Keine erkannt"
+  },
+  "activeSearchOffHint": {
+    "message": "„Browser-Abfragen beobachten“ ist ausgeschaltet. Browser-Abfragemuster werden nicht gemessen."
+  },
+  "tileTzShort": {
+    "message": "ZEITZONE"
+  },
+  "tileLangShort": {
+    "message": "SPRACHE"
+  },
+  "tileServicesShort": {
+    "message": "DIENSTE"
+  },
+  "tileProbesShort": {
+    "message": "Browser-Abfragen"
+  },
+  "tileSentShort": {
+    "message": "Zugeordnete Anfragen"
+  },
+  "alertAttentionPrefix": {
+    "message": "Hinweis"
+  },
+  "welcomeZeroTrackingTitle": {
+    "message": "Ihre Beobachtungen bleiben im Browser."
+  },
+  "welcomeZeroTrackingBody": {
+    "message": "Kein Konto und keine Hintergrund-Telemetrie. Externe Prüfungen starten auf Ihren Wunsch; der jeweilige Server erhält die für diese Prüfung benötigten Angaben."
+  },
+  "welcomeFeat1Title": {
+    "message": "Lokal beobachten"
+  },
+  "welcomeFeat1Body": {
+    "message": "Sehen Sie Browser- und Verbindungsmesswerte zusammen mit Befunden der aktuellen Seite."
+  },
+  "welcomeFeat2Title": {
+    "message": "Entscheiden Sie, wie genau Sie beobachten"
+  },
+  "welcomeFeat2Body": {
+    "message": "„Browser-Abfragen beobachten“ ist optional und standardmäßig aus; „WebRTC sperren“ ist eine separate Einstellung."
+  },
+  "welcomeFeat3Title": {
+    "message": "Gehen Sie ins Detail"
+  },
+  "welcomeFeat3Body": {
+    "message": "Öffnen Sie Details & Tools, um Profile zu vergleichen, weitere Prüfungen zu starten und Regeln einzusehen oder anzupassen."
+  },
+  "advSigLabel": {
+    "message": "PROFILSIGNATUR"
+  },
+  "btnCopySignature": {
+    "message": "Kopieren"
+  },
+  "advCrossCtxTitle": {
+    "message": "BROWSER-KONTEXTVERGLEICH (WINDOW | WORKER | IFRAME)"
+  },
+  "ctxColSignal": {
+    "message": "Signal"
+  },
+  "advProxyCheckTitle": {
+    "message": "PROXY-CHECK"
+  },
+  "proxyIdleBadge": {
+    "message": "MANUELLE PRÜFUNG"
+  },
+  "proxyInputPlaceholder": {
+    "message": "host:port oder user:pass@host:port (eine Zeile pro Proxy)"
+  },
+  "proxyMaskCredsLabel": {
+    "message": "Zugangsdaten in Ergebnissen ausblenden"
+  },
+  "btnCheckProxies": {
+    "message": "Proxys prüfen"
+  },
+  "proxyColExitIp": {
+    "message": "Ausgangs-IP"
+  },
+  "proxyBatchLimitErr": {
+    "message": "Bitte geben Sie eine gültige Anzahl Proxys ein"
+  },
+  "proxyCheckFailedErr": {
+    "message": "Proxy-Prüfung fehlgeschlagen."
+  },
+  "settingProxyUrlLabel": {
+    "message": "Proxy-Prüf-Endpunkt"
+  },
+  "settingProxyUrlPlaceholder": {
+    "message": "https://proxy.iptrustlab.de/proxy"
+  },
+  "thresholdProbeCssLabel": {
+    "message": "Min. DOM-/CSS-Abfragen (getClientRects / matchMedia)"
+  },
+  "thresholdProxyMaxBatchLabel": {
+    "message": "Max. Proxys pro Prüfdurchlauf"
+  },
+  "thresholdProxyTimeoutLabel": {
+    "message": "Proxy-Check-Timeout (ms)"
+  },
+  "advProfileDiffTitle": {
+    "message": "PROFILVERGLEICH (MOMENTAUFNAHMEN)"
+  },
+  "btnSaveSnapshot": {
+    "message": "Momentaufnahme speichern"
+  },
+  "btnClearSnapshots": {
+    "message": "Aufnahmen löschen"
+  },
+  "snapColBefore": {
+    "message": "Momentaufnahme A"
+  },
+  "snapColAfter": {
+    "message": "Momentaufnahme B / aktuell"
+  },
+  "snapNoneSaved": {
+    "message": "Noch kein Snapshot gespeichert"
+  },
+  "advNetFpTitle": {
+    "message": "VERBINDUNGSFINGERABDRUCK (TLS / JA4 & HTTP/2)"
+  },
+  "btnCheckNetFp": {
+    "message": "Verbindungsfingerabdruck prüfen"
+  },
+  "netFpPrivacyNotice": {
+    "message": "Nur auf Ihren Klick. proxy.iptrustlab.de:8443/fp beobachtet Quell-IP und Verbindungsmerkmale und liefert die verfügbaren Fingerabdruck-Messwerte zurück."
+  },
+  "advHeaderDiffTitle": {
+    "message": "BROWSER- & HEADER-VERGLEICH"
+  },
+  "btnCheckHeaders": {
+    "message": "HTTP-Header vergleichen"
+  },
+  "hdrDiffPrivacyNotice": {
+    "message": "Nur auf Ihren Klick. iptrustlab.com/api/headers.php erhält Ihre Quell-IP und HTTP-Header; Ihr Browser vergleicht zurückgegebene Header mit lokalen Werten."
+  },
+  "advSiteMatrixTitle": {
+    "message": "DIENSTE AUF MEHREREN WEBSITES (SITZUNG)"
+  },
+  "vpnFlagNotCheckable": {
+    "message": "Nicht prüfbar"
+  },
+  "tileIpShort": {
+    "message": "IP-ADRESSE"
+  },
+  "tileNetShort": {
+    "message": "NETZTYP"
+  },
+  "tileOsShort": {
+    "message": "SYSTEM"
+  },
+  "tileScreenShort": {
+    "message": "BILDSCHIRM"
+  },
+  "tileHwShort": {
+    "message": "HARDWARE"
+  },
+  "tilePrivShort": {
+    "message": "DATENSCHUTZ"
+  },
+  "tipTileIp": {
+    "message": "Zeigt IP-Adresse und Netz aus dem Verbindungscheck."
+  },
+  "tipTileNet": {
+    "message": "Zeigt, wie die IP eingeordnet wird, nicht ob die Verbindung vertrauenswürdig ist."
+  },
+  "tipTileWebrtc": {
+    "message": "Prüft, ob die Echtzeitverbindung des Browsers eine andere öffentliche IP offenlegt."
+  },
+  "tipTileTz": {
+    "message": "Vergleicht Ihre Browser-Zeitzone mit dem geschätzten IP-Standort."
+  },
+  "tipTileLang": {
+    "message": "Vergleicht die Browsersprache mit den dem IP-Land zugeordneten Sprachen."
+  },
+  "tipTileOs": {
+    "message": "Vergleicht Angaben zu Betriebssystem und Browser aus unterschiedlichen Quellen."
+  },
+  "tipTileScreen": {
+    "message": "Zeigt die von Ihrem Browser gemeldete Bildschirmgröße und Skalierung."
+  },
+  "tipTileHw": {
+    "message": "Zeigt Prozessor- und Speicherangaben, die Browser-Skripte abfragen können."
+  },
+  "tipTilePriv": {
+    "message": "Zeigt ausgewählte Einstellungen, keine allgemeine Datenschutzbewertung."
+  },
+  "tipTileServices": {
+    "message": "Zeigt Dienste, deren bekannte technische Merkmale gefunden wurden."
+  },
+  "tipTileProbes": {
+    "message": "Zeigt Browser-Abfragen, mit denen Skripte Merkmale in Mustern abfragen, die unseren Fingerprinting-Regeln entsprechen."
+  },
+  "tipTileSent": {
+    "message": "Zeigt zugeordnete Anfragen mit möglichem Zusammenhang zu Fingerprinting-Signalen, ohne deren Dateninhalt nachzuweisen."
+  },
+  "badgeMatch": {
+    "message": "Gleich"
+  },
+  "badgeDiff": {
+    "message": "Abweichend"
+  },
+  "badgeNetworkHint": {
+    "message": "Hinweis"
+  },
+  "badgeNoFlags": {
+    "message": "Unauffällig"
+  },
+  "badgeRestricted": {
+    "message": "Eingeschränkt"
+  },
+  "badgeDefault": {
+    "message": "Standard"
+  },
+  "proxyColLocationNet": {
+    "message": "Standort & Netz"
+  },
+  "proxyColType": {
+    "message": "Typ"
+  },
+  "proxyColAbuse": {
+    "message": "Missbrauch (FFraud)"
+  },
+  "btnRestartTutorial": {
+    "message": "Tutorial wiederholen"
+  },
+  "tutorialResetFeedback": {
+    "message": "Das Tutorial öffnet sich beim nächsten Klick auf das Erweiterungssymbol."
+  },
+  "tutBtnNext": {
+    "message": "Weiter"
+  },
+  "tutBtnBack": {
+    "message": "Zurück"
+  },
+  "tutBtnSkip": {
+    "message": "Tutorial überspringen"
+  },
+  "tutBtnFinish": {
+    "message": "Fertig"
+  },
+  "tutStep1Title": {
+    "message": "Messwerte und Seitenbefunde"
+  },
+  "tutStep1Body": {
+    "message": "Die Kacheln zeigen Browserwerte und erkannte Merkmale der aktuellen Seite. Öffnen Sie eine Kachel für Details. Ein Signal ist kein Urteil."
+  },
+  "tutStep2Title": {
+    "message": "Browser-Abfragen beobachten"
+  },
+  "tutStep2Body": {
+    "message": "Der markierte Schalter zeigt Muster, mit denen Skripte Browsermerkmale wie Schriften oder Grafik abfragen. Die Website kann die Beobachtung bemerken. Laden Sie bereits geöffnete Seiten nach dem Einschalten neu."
+  },
+  "tutStep3Title": {
+    "message": "Seitenhinweise anzeigen"
+  },
+  "tutStep3Body": {
+    "message": "Der markierte Schalter blendet neue Befunde auf der Website ein. „Nur rote Hinweise“ begrenzt diese Einblendungen. Die Befunde bleiben in der Erweiterung sichtbar."
+  },
+  "tutStep4Title": {
+    "message": "WebRTC sperren"
+  },
+  "tutStep4Body": {
+    "message": "Der markierte Schalter schränkt direkte WebRTC-Verbindungen am Proxy vorbei ein. Das kann etwa Videogespräche beeinflussen. Über die Verbindungsprüfung können Sie die sichtbaren IP-Adressen vergleichen."
+  },
+  "tutStep5Title": {
+    "message": "Verbindung prüfen"
+  },
+  "tutStep5Body": {
+    "message": "Mit der markierten Schaltfläche fragen Sie Ihre öffentliche IP beim eingestellten Prüfserver ab. Die optionale WebRTC-Prüfung ergänzt eine zweite IP-Angabe für den Vergleich."
+  },
+  "tutStep6Title": {
+    "message": "Weiter zu „Details & Tools“"
+  },
+  "tutStep6Body": {
+    "message": "Die Erweiterung öffnet jetzt „Details & Tools“. Dort finden Sie Vergleiche, das Sitzungsprotokoll und weitere Prüfungen."
+  },
+  "tutStep7Title": {
+    "message": "Willkommen bei „Details & Tools“"
+  },
+  "tutStep7Body": {
+    "message": "Mit „Seite erklären“ können Sie die Bereiche dieser Seite kennenlernen. Das Popup-Tutorial können Sie in den Einstellungen wiederholen."
+  },
+  "visibilityFrameLabel": {
+    "message": "Sichtbarkeit"
+  },
+  "visibilityFrameTooltip": {
+    "message": "Beim Einschalten kann die Webseite bemerken, dass sie beobachtet wird."
+  },
+  "pageAmpelOffLabel": {
+    "message": "Ampel aus"
+  },
+  "pageAmpelOffHint": {
+    "message": "Die Ampel ist aus, weil die Beobachtung von Browser-Abfragen ausgeschaltet ist. Bekannte Dienste werden weiterhin geprüft."
+  },
+  "pageAmpelOffReloadHint": {
+    "message": "„Browser-Abfragen beobachten“ ist eingeschaltet, läuft in diesem Tab aber erst nach einem Neuladen der Seite. Bekannte Dienste werden weiterhin geprüft."
+  },
+  "pageAmpelReloadShort": {
+    "message": "Neuladen nötig"
+  },
+  "pageStatusUncheckableHint": {
+    "message": "Interne Browser-Seite oder geschützte Ansicht – technisch nicht prüfbar."
+  },
+  "btnClearMatrix": {
+    "message": "Liste leeren"
+  },
+  "hdrColJsLocal": {
+    "message": "JavaScript (Lokal)"
+  },
+  "hdrColHttpServer": {
+    "message": "HTTP-Header (Server)"
+  },
+  "valOn": {
+    "message": "AN"
+  },
+  "valOff": {
+    "message": "AUS"
+  },
+  "unitCatShort": {
+    "message": "Kat."
+  },
+  "unitCallsShort": {
+    "message": "Aufrufe"
+  },
+  "badgeNoPublicIp": {
+    "message": "Keine öff. IP"
+  },
+  "badgeOtherIpFam": {
+    "message": "Andere IP-Ver."
+  },
+  "badgeIdentical": {
+    "message": "IDENTISCH"
+  },
+  "snapLiveCurrent": {
+    "message": "Live (aktuell)"
+  },
+  "advSigVendorsLabel": {
+    "message": "Signatur-Anbieter"
+  },
+  "advSigVendorsVal": {
+    "message": "24 (Open Source)"
+  },
+  "advStorageLabel": {
+    "message": "Speicherung"
+  },
+  "advStorageVal": {
+    "message": "100 % lokal"
+  },
+  "proxyPrivacyNoticeVerified": {
+    "message": "Nur auf Ihren Klick. Der eingestellte Proxy-Prüfserver ({proxyEndpoint}) prüft die eingegebenen Proxy-Zeilen (inkl. Zugangsdaten) flüchtig im Arbeitsspeicher ohne Speicherung oder Protokollierung. Erreichbare Ausgangs-IPs werden danach über den eingestellten IP-Prüfserver ({ipEndpoint}) eingeordnet (ohne Zugangsdaten). Das Ausblenden der Zugangsdaten ändert nur die Ergebnisanzeige."
+  },
+  "proxyPrivacyCustomIpNote": {
+    "message": "Für Ihren eigenen IP-Prüfserver gelten dessen Regeln."
+  },
+  "proxyPrivacyNoticeCustom": {
+    "message": "Nur auf Ihren Klick. Die eingegebenen Proxy-Zeilen (inkl. Zugangsdaten) werden an Ihren eingestellten Proxy-Prüfserver ({proxyEndpoint}) gesendet – für eigene Server gelten deren Regeln (keine No-Log-Zusage von IPTrustLab). Erreichbare Ausgangs-IPs werden danach über {ipEndpoint} eingeordnet (ohne Zugangsdaten). Das Ausblenden der Zugangsdaten ändert nur die Ergebnisanzeige."
+  },
+  "advSignatureTip": {
+    "message": "Die Profilsignatur fasst ausgewählte Messwerte zu einer kompakten Kennung zusammen. Damit können Sie Messstände leichter vergleichen."
+  },
+  "advConnectionTip": {
+    "message": "Zeigt die öffentliche IP-Adresse und die Einordnung von Netz und Standort nach „Verbindung prüfen“. Der Standort ist eine Schätzung anhand der IP-Adresse."
+  },
+  "advBrowserTip": {
+    "message": "Zeigt Angaben zu Browser, Gerät und Umgebung. So sehen Sie, welche Werte für den Vergleich verfügbar sind."
+  },
+  "advConsistencyTip": {
+    "message": "Zeigt die WebRTC-Einstellung und vergleicht verfügbare Angaben zu Zeitzone, Sprache und öffentlicher IP. So sehen Sie, welche Angaben zusammenpassen oder abweichen."
+  },
+  "advObservationTip": {
+    "message": "Zeigt, ob Browser-Abfragen beobachtet und Seitenhinweise angezeigt werden. Hier sehen Sie auch, wie die Erweiterung Dienste erkennt und Befunde speichert."
+  },
+  "advContextTip": {
+    "message": "Vergleicht Browserangaben im Hauptfenster, in einem Hintergrundskript und in einem eingebetteten Fenster. Damit finden Sie Unterschiede zwischen diesen Browser-Kontexten."
+  },
+  "advProxyTip": {
+    "message": "Prüft auf Ihren Klick, ob die eingegebenen Proxys erreichbar sind. Die Ergebnisse zeigen unter anderem die Ausgangs-IP und ihre Netzeinordnung."
+  },
+  "advSnapshotsTip": {
+    "message": "Speichert ausgewählte Messwerte als Momentaufnahme in der Erweiterung. Vergleichen Sie zwei Aufnahmen oder eine Aufnahme mit den aktuellen Werten."
+  },
+  "advNetFingerprintTip": {
+    "message": "Zeigt Merkmale, die der Prüfserver beim Aufbau der verschlüsselten Verbindung und bei HTTP/2 erfasst. Damit können Sie die Netzwerksicht auf Ihre Verbindung prüfen."
+  },
+  "advHeaderTip": {
+    "message": "Vergleicht lokal per JavaScript gelesene Browserwerte mit den Angaben im Kopf der Anfrage an den Prüfserver. So sehen Sie Unterschiede zwischen Browser- und Serversicht."
+  },
+  "advMatrixTip": {
+    "message": "Fasst die Befunde der laufenden Sitzung nach Website zusammen. So können Sie Dienste, Browser-Abfragen und zugeordnete Anfragen über mehrere Websites hinweg vergleichen."
+  },
+  "advTabsTip": {
+    "message": "Zeigt pro offenem Tab den Seitenstatus und die dort erkannten Befunde. So können Sie die Ergebnisse einer offenen Seite zuordnen."
+  },
+  "advRawTip": {
+    "message": "Zeigt die Rohmesswerte als strukturierten Text im JSON-Format. Sie können die Daten zur Auswertung kopieren."
+  },
+  "advSettingsTip": {
+    "message": "Stellen Sie hier Beobachtung, Seitenhinweise und Server für manuelle Prüfungen ein. Mit „Speichern“ übernehmen Sie Änderungen an den Einstellungen."
+  },
+  "advThresholdsTip": {
+    "message": "Schwellwerte legen fest, ab wann ein Befund zählt, wie lange eine Prüfung wartet oder wie viele Einträge sie behält. Damit können Sie die Auswertung anpassen."
+  },
+  "thresholdGroupAlertsTip": {
+    "message": "Steuert die Zahl und Farbe am Erweiterungssymbol sowie die Einblendungen auf Webseiten."
+  },
+  "thresholdGroupComparisonsTip": {
+    "message": "Legt fest, was bei Vergleichen als Widerspruch zählt und ab wann die Browserampel ihre Farbe wechselt."
+  },
+  "thresholdGroupDetectionTip": {
+    "message": "Steuert, wie die Erweiterung Dienste erkennt, Browser-Abfragen auswertet und Anfragen zuordnet."
+  },
+  "thresholdGroupNetworkTip": {
+    "message": "Begrenzt die Wartezeit von Verbindungsprüfungen und die Zahl der Proxys pro Prüflauf."
+  },
+  "tableSignalTip": {
+    "message": "Das gemessene Browser- oder Verbindungsmerkmal, dessen Werte verglichen werden."
+  },
+  "ctxColWindow": {
+    "message": "Hauptfenster"
+  },
+  "ctxColWindowTip": {
+    "message": "Zeigt die Angaben, die ein Skript im Hauptfenster dieser Erweiterungsseite erhält."
+  },
+  "ctxColWorker": {
+    "message": "Web Worker"
+  },
+  "ctxColWorkerTip": {
+    "message": "Zeigt die Angaben aus einem Skript, das im Hintergrund dieser Erweiterungsseite läuft. Manche Merkmale sind dort nicht verfügbar."
+  },
+  "ctxColIframe": {
+    "message": "Iframe"
+  },
+  "ctxColIframeTip": {
+    "message": "Zeigt die Angaben in einem eingebetteten Browserfenster. Damit lassen sich seine Werte mit denen des Hauptfensters vergleichen."
+  },
+  "tableColStatus": {
+    "message": "Status"
+  },
+  "tableCompareStatusTip": {
+    "message": "Zeigt, ob die verfügbaren Werte übereinstimmen oder abweichen."
+  },
+  "proxyColProxy": {
+    "message": "Proxy"
+  },
+  "proxyColProxyTip": {
+    "message": "Der eingegebene Zwischenserver, über den die Testverbindung aufgebaut wird."
+  },
+  "proxyColStatusTip": {
+    "message": "Zeigt, ob der Proxy erreichbar war. Wenn verfügbar, stehen hier auch Protokoll und Antwortzeit."
+  },
+  "proxyColExitIpTip": {
+    "message": "Die öffentliche IP-Adresse, unter der die Testanfrage am Ziel ankommt."
+  },
+  "proxyColLocationNetTip": {
+    "message": "Geschätzter Standort und Netzbetreiber der Ausgangs-IP laut IP-Prüfserver."
+  },
+  "proxyColTypeTip": {
+    "message": "Zeigt, welcher Netzart der Prüfserver die Ausgangs-IP zuordnet."
+  },
+  "proxyColAbuseTip": {
+    "message": "Zeigt, ob für die Ausgangs-IP Meldungen aus der FFraud-Liste vorliegen. Ein Eintrag bezieht sich auf die IP-Adresse."
+  },
+  "snapColBeforeTip": {
+    "message": "Die gespeicherte Momentaufnahme, die als Ausgangspunkt für den Vergleich dient."
+  },
+  "snapColAfterTip": {
+    "message": "Die zweite gespeicherte Aufnahme oder die aktuellen Messwerte zum Vergleich mit A."
+  },
+  "hdrColJsLocalTip": {
+    "message": "Zeigt, welche Angabe ein Skript direkt in Ihrem Browser liest."
+  },
+  "hdrColHttpServerTip": {
+    "message": "Zeigt die entsprechende Angabe im Kopf der Anfrage an den Prüfserver, etwa zu Browser oder Sprache."
+  },
+  "matrixColDomain": {
+    "message": "Domain"
+  },
+  "matrixColDomainTip": {
+    "message": "Der Hostname der Seite, unter dem die Befunde der Sitzung zusammengefasst sind."
+  },
+  "matrixColWafCdnTip": {
+    "message": "Zeigt erkannte Web-Firewalls und Auslieferungsnetze. Diese Dienste schützen Websites oder liefern Inhalte aus."
+  },
+  "matrixColBotTip": {
+    "message": "Zeigt erkannte Dienste zur Erkennung automatisierter Zugriffe."
+  },
+  "matrixColFraudTip": {
+    "message": "Zeigt erkannte Dienste, die Websites zur Betrugsprävention einsetzen."
+  },
+  "matrixColCaptchaTip": {
+    "message": "Zeigt erkannte Dienste für Prüfaufgaben, mit denen Websites menschliche von automatisierten Zugriffen unterscheiden."
+  },
+  "matrixColFingerprintTip": {
+    "message": "Zeigt erkannte Dienste, die Browser anhand technischer Merkmale unterscheiden oder wiedererkennen können."
+  },
+  "matrixColQueries": {
+    "message": "Browser-Abfragen / zugeordnete Anfragen"
+  },
+  "matrixColQueriesTip": {
+    "message": "Die erste Zahl zählt Befunde zu Browser-Abfragen, die zweite die zugeordneten Anfragen. Die Zuordnung beschreibt einen möglichen Zusammenhang."
+  },
+  "checkConnectionTip": {
+    "message": "Fragt Ihre öffentliche IP-Adresse und zugehörige Netzangaben beim eingestellten Prüfserver ab. Ist die WebRTC-Prüfung aktiv, prüft die Erweiterung zusätzlich die öffentliche WebRTC-IP."
+  },
+  "fullScanTip": {
+    "message": "Öffnet den Vollscan auf iptrustlab.com in einem neuen Tab für vertiefende Browser- und Verbindungsprüfungen."
+  },
+  "languageSelectTip": {
+    "message": "Wählt die Sprache der Erweiterung. „Automatisch“ verwendet die Browsersprache."
+  },
+  "copySignatureTip": {
+    "message": "Kopiert die Profilsignatur in die Zwischenablage, damit Sie sie für einen Vergleich festhalten können."
+  },
+  "contextRerunTip": {
+    "message": "Liest die Browserwerte aus Hauptfenster, Web Worker und Iframe erneut ein und aktualisiert den Vergleich."
+  },
+  "proxyInputTip": {
+    "message": "Tragen Sie pro Zeile einen Proxy im angegebenen Format ein. Diese Liste wird bei „Proxys prüfen“ geprüft."
+  },
+  "proxyTypeTip": {
+    "message": "Legt fest, welches Verbindungsprotokoll der Proxy-Test verwendet. Mit „Automatisch“ überlassen Sie die Auswahl dem Test."
+  },
+  "proxyMaskTip": {
+    "message": "Blendet Zugangsdaten in der Ergebnistabelle aus. Der Prüfserver erhält weiterhin die eingegebenen Daten für die Anmeldung am Proxy."
+  },
+  "proxyRunTip": {
+    "message": "Startet einen Prüflauf für die eingegebenen Proxys. Bei erreichbaren Proxys zeigt die Tabelle die Ausgangs-IP."
+  },
+  "snapshotSaveTip": {
+    "message": "Speichert die aktuellen Messwerte als Momentaufnahme für einen späteren Vergleich in der Erweiterung."
+  },
+  "snapshotClearTip": {
+    "message": "Löscht die in der Erweiterung gespeicherten Momentaufnahmen."
+  },
+  "netFingerprintRunTip": {
+    "message": "Fragt den Verbindungsfingerabdruck beim Prüfserver ab. Das Ergebnis enthält Merkmale der verschlüsselten Verbindung und des HTTP-Protokolls."
+  },
+  "headerRunTip": {
+    "message": "Sendet eine Anfrage an den Prüfserver und vergleicht die dort empfangenen Header mit lokalen Browserangaben."
+  },
+  "matrixRefreshTip": {
+    "message": "Liest die aktuelle Seitenübersicht aus dem Sitzungsspeicher erneut ein."
+  },
+  "matrixCsvTip": {
+    "message": "Kopiert die Seitenübersicht als CSV für eine Tabellenkalkulation."
+  },
+  "matrixMdTip": {
+    "message": "Kopiert die Seitenübersicht als Markdown-Tabelle für Dokumente oder Notizen."
+  },
+  "matrixClearTip": {
+    "message": "Leert die Seitenübersicht der aktuellen Sitzung."
+  },
+  "tabsRefreshTip": {
+    "message": "Liest den Seitenstatus und die Befunde der aktuell offenen Tabs erneut ein."
+  },
+  "copyRawJsonTip": {
+    "message": "Kopiert die Rohmesswerte als JSON in die Zwischenablage."
+  },
+  "settingsIpEnabledTip": {
+    "message": "Aktiviert „Verbindung prüfen“, damit Sie Ihre öffentliche IP und zugehörige Angaben manuell abfragen können."
+  },
+  "settingsIpEndpointTip": {
+    "message": "Die Adresse des Prüfservers, der bei einer manuellen Prüfung Angaben zur öffentlichen IP-Adresse liefert."
+  },
+  "settingsStunEnabledTip": {
+    "message": "Ergänzt „Verbindung prüfen“ um eine Abfrage der öffentlichen WebRTC-IP. Damit können die beiden öffentlichen IP-Angaben verglichen werden."
+  },
+  "settingsStunServerTip": {
+    "message": "Die Adresse des STUN-Servers, der bei der optionalen WebRTC-Prüfung die von ihm gesehene öffentliche IP meldet."
+  },
+  "settingsProxyEndpointTip": {
+    "message": "Die Adresse des Prüfservers, der auf Ihren Klick die eingegebenen Proxys testet."
+  },
+  "settingsSaveTip": {
+    "message": "Speichert die Änderungen an den Einstellungen in der Erweiterung."
+  },
+  "settingsClearSessionTip": {
+    "message": "Entfernt den aktuellen Verbindungsbefund aus dem Sitzungsspeicher."
+  },
+  "popupTutorialRestartTip": {
+    "message": "Zeigt das Popup-Tutorial beim nächsten Öffnen des Erweiterungsfensters erneut an."
+  },
+  "thresholdsResetTip": {
+    "message": "Setzt die Schwellwerte auf die Werkseinstellungen zurück."
+  },
+  "rowPlatformTip": {
+    "message": "Die Plattformangabe, die der Browser an Skripte oder in zusätzlichen Browserangaben meldet. Sie hilft, Angaben zum Betriebssystem zu vergleichen."
+  },
+  "rowWebglRendererTip": {
+    "message": "Bezeichnung der Grafikumgebung, die der Browser über WebGL meldet. Sie kann von anderen Geräteangaben abweichen."
+  },
+  "rowTouchPointsTip": {
+    "message": "Zeigt die vom Browser gemeldete Höchstzahl gleichzeitiger Berührungspunkte. Damit lassen sich Geräteangaben vergleichen."
+  },
+  "rowCpuRamTip": {
+    "message": "Zeigt die vom Browser gemeldete Kernzahl und eine grobe Angabe zum Arbeitsspeicher."
+  },
+  "rowCookiesAvailableTip": {
+    "message": "Zeigt, ob Ihr Browser Cookies allgemein zulässt. Regeln für einzelne Websites können davon abweichen."
+  },
+  "thresholdProbeCssExplain": {
+    "message": "Mindestzahl von Abfragen zu Layout und Darstellung im Zeitfenster, ab der die Erweiterung einen Befund meldet."
+  },
+  "thresholdProxyMaxBatchExplain": {
+    "message": "Höchstzahl der Proxys, die Sie in einem Prüflauf an den Proxy-Prüfserver senden können."
+  },
+  "thresholdProxyTimeoutExplain": {
+    "message": "Maximale Wartezeit auf die Antwort des Proxy-Prüfservers pro Prüflauf."
+  },
+  "popupPageHostTip": {
+    "message": "Zeigt, zu welcher Seite im aktuellen Tab die Seitenbefunde gehören."
+  },
+  "popupRecheckTip": {
+    "message": "Prüft die aktuelle Seite erneut auf bekannte Dienstmerkmale und aktualisiert die Befunde."
+  },
+  "popupDetailsToolsTip": {
+    "message": "Öffnet „Details & Tools“ mit Messwerten, Vergleichen, Protokoll und Einstellungen."
+  },
+  "popupSummaryTip": {
+    "message": "Fasst die wichtigsten Werte zu Browser und Verbindung zusammen. IP-Angaben erscheinen nach der Verbindungsprüfung."
+  },
+  "popupIpWebrtcTip": {
+    "message": "Zeigt die öffentliche IP der Verbindung und, falls geprüft, die Adresse, die WebRTC meldet."
+  },
+  "popupNetworkTip": {
+    "message": "Zeigt den Netzbetreiber laut Verbindungsprüfung."
+  },
+  "popupLocationTip": {
+    "message": "Zeigt den geschätzten Standort der IP-Adresse laut Verbindungsprüfung."
+  },
+  "popupTileGridTip": {
+    "message": "Die Kacheln zeigen einzelne Messwerte und Seitenbefunde. Öffnen Sie eine Kachel für die zugehörigen Details."
+  },
+  "popupAlertTip": {
+    "message": "Fasst die hervorgehobenen Befunde zusammen. Öffnen Sie die zugehörigen Kacheln für die Einzelheiten."
+  },
+  "popupCopyJsonTip": {
+    "message": "Kopiert den Popup-Bericht als strukturierte JSON-Daten in die Zwischenablage."
+  },
+  "popupCopyMdTip": {
+    "message": "Kopiert den Popup-Bericht als Markdown-Text in die Zwischenablage."
+  },
+  "btnDetailsTour": {
+    "message": "Seite erklären"
+  },
+  "detailsTourButtonTip": {
+    "message": "Führt Sie Schritt für Schritt durch „Details & Tools“, ohne Prüfungen zu starten oder Einstellungen zu ändern."
+  },
+  "detailsTourSkip": {
+    "message": "Führung überspringen"
+  },
+  "detailsTourStepActions": {
+    "message": "Starten Sie hier eine Verbindungsprüfung oder öffnen Sie den Vollscan im Labor. Über die Sprachauswahl wechseln Sie die Sprache der Erweiterung."
+  },
+  "detailsTourStepSignature": {
+    "message": "Die Profilsignatur fasst ausgewählte Messwerte zu einer kurzen Kennung zusammen. Sie können sie für einen Vergleich kopieren."
+  },
+  "detailsTourStepConnection": {
+    "message": "Hier sehen Sie nach „Verbindung prüfen“ Ihre öffentliche IP-Adresse und die Einordnung von Netz und Standort."
+  },
+  "detailsTourStepBrowser": {
+    "message": "Hier sehen Sie, welche Angaben Ihr Browser zu Gerät, Sprache, Bildschirm und weiteren Merkmalen meldet."
+  },
+  "detailsTourStepConsistency": {
+    "message": "Prüfen Sie hier, ob Zeitzone, Sprache und öffentliche IP-Angaben in den verfügbaren Vergleichen zusammenpassen. Die WebRTC-Einstellung steht ebenfalls hier."
+  },
+  "detailsTourStepObservation": {
+    "message": "Hier sehen Sie, ob Browser-Abfragen beobachtet und Seitenhinweise angezeigt werden. Die Schalter dazu stehen in den Einstellungen."
+  },
+  "detailsTourStepContext": {
+    "message": "Vergleichen Sie, was der Browser im Hauptfenster, in einem Hintergrundskript und in einem eingebetteten Fenster meldet. Die Statusspalte zeigt Unterschiede."
+  },
+  "detailsTourStepProxy": {
+    "message": "Prüfen Sie, ob Ihre Proxys erreichbar sind und mit welcher öffentlichen IP sie am Ziel ankommen. Der Prüflauf startet auf Ihren Klick."
+  },
+  "detailsTourStepSnapshots": {
+    "message": "Speichern Sie eine Momentaufnahme, um Änderungen etwa nach einem Profilwechsel zu sehen. Vergleichen Sie sie mit einer weiteren Aufnahme oder den aktuellen Werten."
+  },
+  "detailsTourStepNetFingerprint": {
+    "message": "Der Prüfserver zeigt, welche Merkmale beim Aufbau der verschlüsselten Verbindung und bei HTTP/2 sichtbar sind."
+  },
+  "detailsTourStepHeader": {
+    "message": "Vergleichen Sie Angaben, die der Browser per JavaScript liefert, mit denen im Kopf der Anfrage an den Prüfserver."
+  },
+  "detailsTourStepMatrix": {
+    "message": "Die Seitenübersicht fasst Befunde nach Website zusammen. Kopieren Sie die Tabelle als CSV oder Markdown, wenn Sie die Ergebnisse weiterverwenden möchten."
+  },
+  "detailsTourStepTabs": {
+    "message": "Hier sehen Sie für jeden offenen Tab den Seitenstatus und die dort erkannten Befunde."
+  },
+  "detailsTourStepLog": {
+    "message": "Im Protokoll sehen Sie in zeitlicher Reihenfolge, welche Befunde und Ampelwechsel diese Sitzung aufgezeichnet hat. Sie können die Liste kopieren oder leeren."
+  },
+  "detailsTourStepRaw": {
+    "message": "Hier können Sie die Rohmesswerte als JSON kopieren, wenn Sie sie außerhalb der Erweiterung auswerten möchten."
+  },
+  "detailsTourStepSettings": {
+    "message": "Hier stellen Sie Beobachtung, Seitenhinweise und Prüfserver ein. Von hier aus können Sie auch das Popup-Tutorial wiederholen."
+  },
+  "detailsTourStepThresholds": {
+    "message": "Hier legen Sie fest, ab wann die Erweiterung Befunde meldet und wie lange Prüfungen warten. Die Feldhilfen erklären, welche Regel der jeweilige Wert steuert."
+  },
+  "tutStep6OpenFallback": {
+    "message": "Öffnen Sie „Details & Tools“ über die markierte Schaltfläche, um fortzufahren."
+  },
+  "detailsStatusNoConflicts": {
+    "message": "Keine Widersprüche"
+  },
+  "detailsStatusNetworkHint": {
+    "message": "Netzwerkhinweis"
+  },
+  "detailsStatusError": {
+    "message": "Fehler"
+  },
+  "proxyStatusReachable": {
+    "message": "Erreichbar"
+  },
+  "proxyStatusFailed": {
+    "message": "Prüfung fehlgeschlagen"
+  },
+  "proxySummaryReachable": {
+    "message": "$1 von $2 erreichbar"
+  },
+  "detailsStatusLocal": {
+    "message": "Lokal"
+  },
+  "popupPageAmpelLabel": {
+    "message": "Seitenampel"
+  },
+  "popupPageAmpelOffOne": {
+    "message": "Ampel aus · 1 Dienst erkannt"
+  },
+  "popupPageAmpelOffMany": {
+    "message": "Ampel aus · $1 Dienste erkannt"
+  },
+  "popupPageAmpelGreen": {
+    "message": "Keine Befunde"
+  },
+  "popupPageAmpelYellow": {
+    "message": "Dienste erkannt"
+  },
+  "popupPageAmpelRed": {
+    "message": "Hervorgehobene Befunde"
+  },
+  "popupPageAmpelNeutral": {
+    "message": "Schutzdienste erkannt"
+  },
+  "popupPageAmpelTip": {
+    "message": "Die Farbe am Erweiterungssymbol zeigt den Status dieser Seite. Die Zahl zählt erkannte Dienste und Befunde zu Browser-Abfragen. Bei „Ampel aus“ können weiterhin erkannte Dienste gezählt werden."
+  },
+  "sessionLogHeading": {
+    "message": "Sitzungsprotokoll"
+  },
+  "sessionLogTip": {
+    "message": "Listet erkannte Dienste, Browser-Abfragen, zugeordnete Anfragen und Ampelwechsel in zeitlicher Reihenfolge. Die Einträge bleiben vorübergehend in der Erweiterung."
+  },
+  "sessionLogColTime": {
+    "message": "Uhrzeit"
+  },
+  "sessionLogColTimeTip": {
+    "message": "Zeitpunkt, zu dem die Erweiterung den Eintrag erfasst hat."
+  },
+  "sessionLogColPage": {
+    "message": "Seite"
+  },
+  "sessionLogColPageTip": {
+    "message": "Die Seite, zu der der Befund gehört."
+  },
+  "sessionLogColFinding": {
+    "message": "Befund"
+  },
+  "sessionLogColFindingTip": {
+    "message": "Art des erkannten Ereignisses und verfügbare Angaben dazu."
+  },
+  "sessionLogEmpty": {
+    "message": "In dieser Sitzung wurden bisher keine Befunde protokolliert."
+  },
+  "sessionLogEventService": {
+    "message": "Dienst erkannt"
+  },
+  "sessionLogEventQuery": {
+    "message": "Browser-Abfrage"
+  },
+  "sessionLogEventRequest": {
+    "message": "Zugeordnete Anfrage"
+  },
+  "sessionLogEventAmpel": {
+    "message": "Ampelwechsel"
+  },
+  "sessionLogClear": {
+    "message": "Protokoll leeren"
+  },
+  "sessionLogClearTip": {
+    "message": "Entfernt die bisherigen Einträge aus dem Sitzungsprotokoll."
+  },
+  "sessionLogCsvTip": {
+    "message": "Kopiert das Sitzungsprotokoll als CSV für eine Tabellenkalkulation."
+  },
+  "sessionLogMdTip": {
+    "message": "Kopiert das Sitzungsprotokoll als Markdown-Tabelle für Dokumente oder Notizen."
+  },
+  "thresholdSessionLogLimitLabel": {
+    "message": "Maximale Protokolleinträge"
+  },
+  "thresholdSessionLogLimitExplain": {
+    "message": "Höchstzahl der Einträge, die das Sitzungsprotokoll vorübergehend behält."
+  },
+  "rowPlatformLabel": {
+    "message": "Plattform"
+  },
+  "rowUaChPlatformLabel": {
+    "message": "UA-CH-Plattform"
+  },
+  "rowWebglRendererLabel": {
+    "message": "WebGL-Grafikumgebung"
+  },
+  "rowTouchPointsLabel": {
+    "message": "Berührungspunkte"
+  },
+  "rowCpuRamLabel": {
+    "message": "CPU / Arbeitsspeicher"
+  },
+  "netFpColProtocol": {
+    "message": "Protokoll / TLS"
+  },
+  "netFpColTlsFamily": {
+    "message": "TLS-Familie"
+  },
+  "netFpColH2Hash": {
+    "message": "HTTP/2-Hash (Akamai)"
+  },
+  "netFpColH2Fp": {
+    "message": "HTTP/2-Fingerabdruck"
+  },
+  "netFpColH2Family": {
+    "message": "HTTP/2-Familie"
+  },
+  "netFpColTcpOs": {
+    "message": "TCP-Betriebssystem (p0f)"
+  },
+  "netFpColTcpRtt": {
+    "message": "TCP-Antwortzeit (RTT)"
+  },
+  "hdrRowPlatform": {
+    "message": "Plattform (Sec-CH-UA)"
+  },
+  "hdrRowLanguage": {
+    "message": "Sprache (Accept-Language)"
+  },
+  "probeRuleCss": {
+    "message": "Layout-/Darstellungsabfragen im Zeitfenster"
+  },
+  "popupSummaryAria": {
+    "message": "Zusammenfassung"
+  },
+  "popupSignalsAria": {
+    "message": "Messwerte und Befunde"
+  },
+  "popupControlsAria": {
+    "message": "Steuerung"
+  },
+  "sessionLogRefreshTip": {
+    "message": "Liest das Sitzungsprotokoll aus dem flüchtigen Sitzungsspeicher erneut ein."
+  },
+  "snapColVs": {
+    "message": "gegen"
+  },
+  "exportFieldTool": {
+    "message": "Werkzeug"
+  },
+  "exportFieldExported": {
+    "message": "Exportiert"
+  },
+  "exportFieldService": {
+    "message": "Dienst"
+  },
+  "exportHeadingReport": {
+    "message": "IPTrustLab-Bericht"
+  }
+}

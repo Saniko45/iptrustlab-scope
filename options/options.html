@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPTrustLab – Details &amp; Tools</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/logo.svg" alt="" class="brand-logo" width="34" height="34">
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title">IPTRUSTLAB</h1>
+            <span class="adv-badge" data-i18n="advBadgeLabel">DETAILS &amp; TOOLS</span>
+          </div>
+          <p class="brand-claim">Go Beyond the Score.</p>
+        </div>
+      </div>
+
+      <div id="dashTopbarActions" class="topbar-actions">
+        <button type="button" id="detailsTourBtn" class="btn"
+                data-i18n="btnDetailsTour" data-i18n-title="detailsTourButtonTip">Tour this page</button>
+        <button type="button" id="dashCheckBtn" class="btn btn--primary"
+                data-i18n="btnCheckConnection" data-i18n-title="checkConnectionTip">Check connection</button>
+        <button type="button" id="dashFullScanBtn" class="btn"
+                data-i18n="btnFullScanWeb" data-i18n-title="fullScanTip">Full scan in the lab ↗</button>
+        <select id="languageSelect" class="lang-select"
+                data-i18n-aria-label="settingLanguageLabel" data-i18n-title="languageSelectTip">
+          <option value="auto" data-i18n="settingLanguageAuto">Auto</option>
+          <option value="en" data-i18n="settingLanguageEn">English</option>
+          <option value="de" data-i18n="settingLanguageDe">Deutsch</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- LEFT: Full-Screen Instrument Dashboard -->
+      <section class="dash-col" data-i18n-aria-label="advBadgeLabel">
+        <!-- 1. Readable JA4-Style Profile Signature Strip -->
+        <article id="panelSignature" class="panel sig-bar">
+          <div class="sig-left">
+            <span class="sig-label has-tip" tabindex="0"
+                  data-i18n="advSigLabel" data-i18n-title="advSignatureTip">PROFILE SIGNATURE</span>
+            <code id="dashProfileSig" class="sig-code mono">IPTL1_...</code>
+          </div>
+          <button type="button" id="dashCopySigBtn" class="btn btn--sm"
+                  data-i18n="btnCopySignature" data-i18n-title="copySignatureTip">Copy</button>
+        </article>
+
+        <div class="dash-grid">
+          <article id="panelConnection" class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title has-tip" tabindex="0"
+                  data-i18n="advConnPanelTitle" data-i18n-title="advConnectionTip">CONNECTION &amp; IP</h2>
+              <span id="dashConnBadge" class="pill" data-state="na" tabindex="0"
+                    data-i18n-title="rowConnFlagsExplain">–</span>
+            </div>
+            <p id="dashConnError" class="proxy-error" hidden></p>
+            <div id="dashConnKv" class="kv-list"></div>
+          </article>
+
+          <article id="panelBrowser" class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title has-tip" tabindex="0"
+                  data-i18n="advBrowserPanelTitle" data-i18n-title="advBrowserTip">BROWSER &amp; ENVIRONMENT</h2>
+              <span id="dashBrowserBadge" class="pill" data-state="na">–</span>
+            </div>
+            <div id="dashBrowserKv" class="kv-list"></div>
+          </article>
+
+          <article id="panelConsistency" class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title has-tip" tabindex="0"
+                  data-i18n="advWebrtcPanelTitle" data-i18n-title="advConsistencyTip">WEBRTC &amp; CONSISTENCY</h2>
+              <span id="dashRtcBadge" class="pill" data-state="na">–</span>
+            </div>
+            <div id="dashRtcKv" class="kv-list"></div>
+          </article>
+
+          <article id="panelObservation" class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title has-tip" tabindex="0"
+                  data-i18n="advStatusPanelTitle" data-i18n-title="advObservationTip">PRIVACY &amp; DETECTOR STATE</h2>
+              <span id="dashDetBadge" class="pill" data-state="ok" data-i18n="detailsStatusLocal">Local</span>
+            </div>
+            <div id="dashDetKv" class="kv-list"></div>
+          </article>
+        </div>
+
+        <!-- 2. Cross-Context Diff (Window vs. Web Worker vs. Iframe) -->
+        <article id="panelContext" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advCrossCtxTitle" data-i18n-title="advContextTip">CROSS-CONTEXT DIFF</h2>
+            <div class="head-right">
+              <span id="dashCtxBadge" class="pill" data-state="na">–</span>
+              <button type="button" id="dashRunCtxBtn" class="btn btn--sm"
+                      data-i18n-title="contextRerunTip" data-i18n-aria-label="contextRerunTip">↻</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table id="dashCtxTable" class="lab-table lab-table--ctx">
+              <colgroup>
+                <col class="col-ctx-signal">
+                <col class="col-ctx-val">
+                <col class="col-ctx-val">
+                <col class="col-ctx-val">
+                <col class="col-ctx-status">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColSignal" data-i18n-title="tableSignalTip">Signal</th>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColWindow" data-i18n-title="ctxColWindowTip">Main window</th>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColWorker" data-i18n-title="ctxColWorkerTip">Web worker</th>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColIframe" data-i18n-title="ctxColIframeTip">Iframe</th>
+                  <th class="col-status has-tip" tabindex="0" data-i18n="tableColStatus" data-i18n-title="tableCompareStatusTip">Status</th>
+                </tr>
+              </thead>
+              <tbody id="dashCtxRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 3. Encapsulated Proxy Checker (Explicit Click Only, Volatile DOM Only) -->
+        <article id="panelProxy" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advProxyCheckTitle" data-i18n-title="advProxyTip">PROXY CHECK</h2>
+            <span id="proxyStatusBadge" class="pill" data-state="na" data-i18n="proxyIdleBadge">ON CLICK ONLY</span>
+          </div>
+          <textarea id="proxyInput" class="proxy-textarea mono" rows="4" autocomplete="off" spellcheck="false"
+                    data-i18n-placeholder="proxyInputPlaceholder"
+                    data-i18n-title="proxyInputTip"
+                    data-i18n-aria-label="proxyInputTip"></textarea>
+          <div class="proxy-toolbar">
+            <select id="proxyTypeSelect" class="lang-select"
+                    data-i18n-title="proxyTypeTip" data-i18n-aria-label="proxyTypeTip">
+              <option value="auto" data-i18n="settingLanguageAuto">Auto</option>
+              <option value="http">HTTP</option>
+              <option value="socks5">SOCKS5</option>
+            </select>
+            <label class="chk-row" for="proxyMaskCreds" data-i18n-title="proxyMaskTip">
+              <input type="checkbox" id="proxyMaskCreds" checked data-i18n-title="proxyMaskTip">
+              <span data-i18n="proxyMaskCredsLabel">Mask credentials</span>
+            </label>
+            <button type="button" id="proxyCheckBtn" class="btn btn--primary"
+                    data-i18n="btnCheckProxies" data-i18n-title="proxyRunTip">Check Proxies</button>
+          </div>
+          <p id="proxyPrivacyNoticeEl" class="proxy-notice"></p>
+          <p id="proxyErrorLine" class="proxy-error" hidden></p>
+          <div id="proxyResultWrap" class="tbl-wrap" hidden>
+            <table id="proxyResultTable" class="lab-table lab-table--proxy">
+              <thead>
+                <tr>
+                  <th class="has-tip" tabindex="0" data-i18n="proxyColProxy" data-i18n-title="proxyColProxyTip">Proxy</th>
+                  <th class="col-status has-tip" tabindex="0" data-i18n="tableColStatus" data-i18n-title="proxyColStatusTip">Status</th>
+                  <th class="col-ip has-tip" tabindex="0" data-i18n="proxyColExitIp" data-i18n-title="proxyColExitIpTip">Exit IP</th>
+                  <th class="has-tip" tabindex="0" data-i18n="proxyColLocationNet" data-i18n-title="proxyColLocationNetTip">Location &amp; Network</th>
+                  <th class="has-tip" tabindex="0" data-i18n="proxyColType" data-i18n-title="proxyColTypeTip">Type</th>
+                  <th class="has-tip" tabindex="0" data-i18n="proxyColAbuse" data-i18n-title="proxyColAbuseTip">Abuse (FFraud)</th>
+                </tr>
+              </thead>
+              <tbody id="proxyResultRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. Profile Diff (Local Snapshot Comparison) -->
+        <article id="panelSnapshots" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advProfileDiffTitle" data-i18n-title="advSnapshotsTip">PROFILE DIFF (SNAPSHOTS)</h2>
+            <div class="head-right">
+              <button type="button" id="snapSaveBtn" class="btn btn--primary btn--sm"
+                      data-i18n="btnSaveSnapshot" data-i18n-title="snapshotSaveTip">Save Snapshot</button>
+              <button type="button" id="snapClearBtn" class="btn btn--sm"
+                      data-i18n="btnClearSnapshots" data-i18n-title="snapshotClearTip">Clear</button>
+            </div>
+          </div>
+          <div class="proxy-toolbar">
+            <select id="snapSelectA" class="lang-select"
+                    data-i18n-title="snapColBeforeTip" data-i18n-aria-label="snapColBefore"></select>
+            <span class="kv-k" data-i18n="snapColVs">vs.</span>
+            <select id="snapSelectB" class="lang-select"
+                    data-i18n-title="snapColAfterTip" data-i18n-aria-label="snapColAfter"></select>
+            <span id="snapDiffBadge" class="pill" data-state="na">–</span>
+          </div>
+          <div id="snapDiffWrap" class="tbl-wrap" hidden>
+            <table id="snapDiffTable" class="lab-table lab-table--diff">
+              <colgroup>
+                <col class="col-diff-signal">
+                <col class="col-diff-val">
+                <col class="col-diff-val">
+                <col class="col-diff-status">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColSignal" data-i18n-title="tableSignalTip">Signal</th>
+                  <th class="has-tip" tabindex="0" data-i18n="snapColBefore" data-i18n-title="snapColBeforeTip">Snapshot A</th>
+                  <th class="has-tip" tabindex="0" data-i18n="snapColAfter" data-i18n-title="snapColAfterTip">Snapshot B / current</th>
+                  <th class="col-status has-tip" tabindex="0" data-i18n="tableColStatus" data-i18n-title="tableCompareStatusTip">Status</th>
+                </tr>
+              </thead>
+              <tbody id="snapDiffRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 5. TLS / JA4 + HTTP/2 Live Check (Explicit Click Only) -->
+        <article id="panelNetFingerprint" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advNetFpTitle" data-i18n-title="advNetFingerprintTip">TLS / JA4 &amp; HTTP/2 FINGERPRINT</h2>
+            <div class="head-right">
+              <span id="netFpBadge" class="pill" data-state="na" data-i18n="proxyIdleBadge">ON CLICK ONLY</span>
+              <button type="button" id="netFpCheckBtn" class="btn btn--primary btn--sm"
+                      data-i18n="btnCheckNetFp" data-i18n-title="netFingerprintRunTip">Check TLS / H2</button>
+            </div>
+          </div>
+          <p class="proxy-notice" data-i18n="netFpPrivacyNotice"></p>
+          <p id="netFpErrorLine" class="proxy-error" hidden></p>
+          <div id="netFpKv" class="kv-list"></div>
+        </article>
+
+        <!-- 6. JS vs. HTTP Header & Client Hints Diff (Explicit Click Only) -->
+        <article id="panelHeader" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advHeaderDiffTitle" data-i18n-title="advHeaderTip">JS VS. HTTP HEADERS &amp; CLIENT HINTS</h2>
+            <div class="head-right">
+              <span id="hdrDiffBadge" class="pill" data-state="na" data-i18n="proxyIdleBadge">ON CLICK ONLY</span>
+              <button type="button" id="hdrDiffCheckBtn" class="btn btn--primary btn--sm"
+                      data-i18n="btnCheckHeaders" data-i18n-title="headerRunTip">Check Headers</button>
+            </div>
+          </div>
+          <p class="proxy-notice" data-i18n="hdrDiffPrivacyNotice"></p>
+          <p id="hdrDiffErrorLine" class="proxy-error" hidden></p>
+          <div id="hdrDiffWrap" class="tbl-wrap" hidden>
+            <table id="hdrDiffTable" class="lab-table lab-table--diff">
+              <colgroup>
+                <col class="col-diff-signal">
+                <col class="col-diff-val">
+                <col class="col-diff-val">
+                <col class="col-diff-status">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="has-tip" tabindex="0" data-i18n="ctxColSignal" data-i18n-title="tableSignalTip">Signal</th>
+                  <th class="has-tip" tabindex="0" data-i18n="hdrColJsLocal" data-i18n-title="hdrColJsLocalTip">JavaScript (Local)</th>
+                  <th class="has-tip" tabindex="0" data-i18n="hdrColHttpServer" data-i18n-title="hdrColHttpServerTip">HTTP Header (Server)</th>
+                  <th class="col-status has-tip" tabindex="0" data-i18n="tableColStatus" data-i18n-title="tableCompareStatusTip">Status</th>
+                </tr>
+              </thead>
+              <tbody id="hdrDiffRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 7. Multi-Site Vendor Radar (Volatile Session Matrix + CSV/MD Export) -->
+        <article id="panelMatrix" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advSiteMatrixTitle" data-i18n-title="advMatrixTip">MULTI-SITE VENDOR RADAR (SESSION)</h2>
+            <div class="head-right">
+              <button type="button" id="matrixRefreshBtn" class="btn btn--sm"
+                      data-i18n-title="matrixRefreshTip" data-i18n-aria-label="matrixRefreshTip">↻</button>
+              <button type="button" id="matrixCsvBtn" class="btn btn--sm"
+                      data-i18n-title="matrixCsvTip">CSV</button>
+              <button type="button" id="matrixMdBtn" class="btn btn--sm"
+                      data-i18n-title="matrixMdTip">MD</button>
+              <button type="button" id="matrixClearBtn" class="btn btn--sm"
+                      data-i18n="btnClearMatrix" data-i18n-title="matrixClearTip">Clear list</button>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table id="matrixTable" class="lab-table lab-table--matrix">
+              <thead>
+                <tr>
+                  <th class="has-tip" tabindex="0" data-i18n="matrixColDomain" data-i18n-title="matrixColDomainTip">Domain</th>
+                  <th class="has-tip" tabindex="0" data-i18n="categoryWafCdn" data-i18n-title="matrixColWafCdnTip">WAF / CDN</th>
+                  <th class="has-tip" tabindex="0" data-i18n="categoryBotDetection" data-i18n-title="matrixColBotTip">Bot Detection</th>
+                  <th class="has-tip" tabindex="0" data-i18n="categoryFraudPrevention" data-i18n-title="matrixColFraudTip">Fraud Prevention</th>
+                  <th class="has-tip" tabindex="0" data-i18n="categoryCaptcha" data-i18n-title="matrixColCaptchaTip">CAPTCHA</th>
+                  <th class="has-tip" tabindex="0" data-i18n="categoryFingerprinting" data-i18n-title="matrixColFingerprintTip">Fingerprinting</th>
+                  <th class="has-tip" tabindex="0" data-i18n="matrixColQueries" data-i18n-title="matrixColQueriesTip">Browser queries / associated requests</th>
+                </tr>
+              </thead>
+              <tbody id="matrixRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 8. Open Tabs Findings -->
+        <article id="panelTabs" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advTabsPanelTitle" data-i18n-title="advTabsTip">DETECTED SERVICES &amp; PROBES (OPEN TABS)</h2>
+            <button type="button" id="dashRefreshTabsBtn" class="btn btn--sm"
+                    data-i18n-title="tabsRefreshTip" data-i18n-aria-label="tabsRefreshTip">↻</button>
+          </div>
+          <div id="dashTabsList" class="kv-list"></div>
+        </article>
+
+        <!-- 9. Session Log (Chronological Volatile Session Log + CSV/MD Export & Clear) -->
+        <article id="panelSessionLog" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="sessionLogHeading" data-i18n-title="sessionLogTip">SESSION LOG</h2>
+            <div class="head-right">
+              <button type="button" id="logRefreshBtn" class="btn btn--sm"
+                      data-i18n-title="sessionLogRefreshTip" data-i18n-aria-label="sessionLogRefreshTip">↻</button>
+              <button type="button" id="logCsvBtn" class="btn btn--sm"
+                      data-i18n-title="sessionLogCsvTip">CSV</button>
+              <button type="button" id="logMdBtn" class="btn btn--sm"
+                      data-i18n-title="sessionLogMdTip">MD</button>
+              <button type="button" id="logClearBtn" class="btn btn--sm"
+                      data-i18n="sessionLogClear" data-i18n-title="sessionLogClearTip">Clear log</button>
+            </div>
+          </div>
+          <div class="tbl-wrap log-wrap">
+            <table id="sessionLogTable" class="lab-table lab-table--log">
+              <colgroup>
+                <col class="col-log-time">
+                <col class="col-log-page">
+                <col class="col-log-finding">
+              </colgroup>
+              <thead>
+                <tr>
+                  <th class="col-time has-tip" tabindex="0" data-i18n="sessionLogColTime" data-i18n-title="sessionLogColTimeTip">Time</th>
+                  <th class="has-tip" tabindex="0" data-i18n="sessionLogColPage" data-i18n-title="sessionLogColPageTip">Page</th>
+                  <th class="has-tip" tabindex="0" data-i18n="sessionLogColFinding" data-i18n-title="sessionLogColFindingTip">Finding</th>
+                </tr>
+              </thead>
+              <tbody id="sessionLogRows"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 10. Raw JSON Snapshot -->
+        <article id="panelRawJson" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advSignalsTitle" data-i18n-title="advRawTip">LOCAL SIGNAL SNAPSHOT (JSON)</h2>
+            <button type="button" id="dashCopyJsonBtn" class="btn btn--sm"
+                    data-i18n="btnExportJson" data-i18n-title="copyRawJsonTip">JSON</button>
+          </div>
+          <pre id="dashRawJson" class="raw-box mono"></pre>
+        </article>
+      </section>
+
+      <!-- RIGHT: Clean Settings & Editable Thresholds Sidebar -->
+      <aside class="settings-col" data-i18n-aria-label="advSettingsHeading">
+        <section id="panelSettings" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="advSettingsHeading" data-i18n-title="advSettingsTip">SETTINGS</h2>
+            <span id="settingsFeedback" class="fb-pill" hidden></span>
+          </div>
+
+          <div class="ctrl-stack">
+            <label class="chk-row" for="silentModeInput" data-i18n-title="settingSilentModeDesc">
+              <input type="checkbox" id="silentModeInput" data-i18n-title="settingSilentModeDesc">
+              <span data-i18n="settingSilentModeLabel">Show page notices</span>
+            </label>
+            <label class="chk-row chk-row--sub" for="redToastsOnlyInput" data-i18n-title="settingRedOnlyDesc">
+              <input type="checkbox" id="redToastsOnlyInput" data-i18n-title="settingRedOnlyDesc">
+              <span data-i18n="settingRedOnlyLabel">Red notices only</span>
+            </label>
+            <label class="chk-row" for="apiCaptureInput" data-i18n-title="apiCaptureHint">
+              <input type="checkbox" id="apiCaptureInput" data-i18n-title="apiCaptureHint">
+              <span data-i18n="btnApiCaptureLabel">Monitor browser queries</span>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="ctrl-stack">
+            <label class="chk-row" for="ipQueryEnabled" data-i18n-title="settingsIpEnabledTip">
+              <input type="checkbox" id="ipQueryEnabled" data-i18n-title="settingsIpEnabledTip">
+              <span data-i18n="settingIpEnabledLabel">Enable Connection Check</span>
+            </label>
+            <label class="field-label has-tip" for="ipEndpointUrl" tabindex="0"
+                   data-i18n="settingIpUrlLabel" data-i18n-title="settingsIpEndpointTip">IP Endpoint</label>
+            <input type="url" id="ipEndpointUrl" class="field-input mono" autocomplete="off" spellcheck="false"
+                   data-i18n-placeholder="settingIpUrlPlaceholder" data-i18n-title="settingsIpEndpointTip">
+
+            <label class="chk-row" for="stunCheckEnabled" data-i18n-title="settingsStunEnabledTip">
+              <input type="checkbox" id="stunCheckEnabled" data-i18n-title="settingsStunEnabledTip">
+              <span data-i18n="settingStunEnabledLabel">WebRTC STUN Check</span>
+            </label>
+            <label class="field-label has-tip" for="stunServerUrl" tabindex="0"
+                   data-i18n="settingStunUrlLabel" data-i18n-title="settingsStunServerTip">STUN Server</label>
+            <input type="text" id="stunServerUrl" class="field-input mono" autocomplete="off" spellcheck="false"
+                   data-i18n-placeholder="settingStunUrlPlaceholder" data-i18n-title="settingsStunServerTip">
+
+            <label class="field-label has-tip" for="proxyEndpointUrl" tabindex="0"
+                   data-i18n="settingProxyUrlLabel" data-i18n-title="settingsProxyEndpointTip">Proxy Check Endpoint</label>
+            <input type="url" id="proxyEndpointUrl" class="field-input mono" autocomplete="off" spellcheck="false"
+                   data-i18n-placeholder="settingProxyUrlPlaceholder" data-i18n-title="settingsProxyEndpointTip">
+            <p class="proxy-notice" data-i18n="settingIpHint"></p>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" id="saveSettingsBtn" class="btn btn--primary"
+                    data-i18n="settingIpSaveBtn" data-i18n-title="settingsSaveTip">Save</button>
+            <button type="button" id="resetSessionBtn" class="btn"
+                    data-i18n="settingResetSessionBtn" data-i18n-title="settingsClearSessionTip">Clear Session</button>
+            <button type="button" id="restartTutorialBtn" class="btn"
+                    data-i18n="btnRestartTutorial" data-i18n-title="popupTutorialRestartTip">Restart tutorial</button>
+          </div>
+        </section>
+
+        <!-- Sorted, Collapsible & Editable Thresholds -->
+        <section id="panelThresholds" class="panel">
+          <div class="panel-head">
+            <h2 class="panel-title has-tip" tabindex="0"
+                data-i18n="thresholdsHeading" data-i18n-title="advThresholdsTip">THRESHOLDS</h2>
+            <button type="button" id="resetThresholdsBtn" class="btn btn--sm"
+                    data-i18n="btnResetDefaults" data-i18n-title="thresholdsResetTip">Reset</button>
+          </div>
+          <p class="proxy-notice thr-intro" data-i18n="thresholdsIntro"></p>
+          <div id="thresholdGroups" class="thr-groups"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Floating page tour / step-7 welcome overlay -->
+  <section id="detailsTourCard" class="tour-card" role="dialog" aria-live="polite" hidden>
+    <div class="tour-head">
+      <span id="detailsTourCounter" class="tour-step">1 / 17</span>
+      <button type="button" id="detailsTourSkipBtn" class="tour-skip" data-i18n="detailsTourSkip">Skip tour</button>
+    </div>
+    <h3 id="detailsTourTitle" class="tour-title"></h3>
+    <p id="detailsTourBody" class="tour-body"></p>
+    <div class="tour-actions">
+      <button type="button" id="detailsTourBackBtn" class="btn btn--sm" data-i18n="tutBtnBack">Back</button>
+      <button type="button" id="detailsTourNextBtn" class="btn btn--primary btn--sm" data-i18n="tutBtnNext">Next</button>
+    </div>
+  </section>
+
+  <!-- Keyboard-accessible floating tooltip -->
+  <div id="focusTooltip" class="focus-tooltip" role="tooltip" hidden></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

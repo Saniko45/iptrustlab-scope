@@ -1,0 +1,39 @@
+name: Signature Update / False Positive
+description: Suggest a new vendor signature or report a false positive in data/signatures.json
+title: "[Signature]: "
+labels: ["signatures"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Request Type
+      options:
+        - False positive (wrong vendor or non-security signal flagged)
+        - New vendor signature
+        - Update existing vendor signature
+    validations:
+      required: true
+
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor / Service Name
+      placeholder: "e.g., Cloudflare Turnstile, DataDome, Akamai Bot Manager"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Observable Technical Evidence
+      description: Include verifiable indicators (script domain/path, response header name, cookie name, or global JS object). Never post cookie values, tokens, or private URLs.
+    validations:
+      required: true
+
+  - type: input
+    id: sample_domain
+    attributes:
+      label: Public Example Domain (optional)
+      placeholder: "https://example.com"
+    validations:
+      required: false

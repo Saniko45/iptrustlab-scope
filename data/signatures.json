@@ -1,0 +1,1118 @@
+{
+  "_meta": {
+    "schemaVersion": 2,
+    "stage": 2,
+    "description": "Offene Signaturliste bekannter Fingerprinting-, Bot-Erkennungs-, Betrugspräventions- und CAPTCHA-Anbieter für IPTrustLab Scope.",
+    "categories": {
+      "fingerprinting": "Fingerprinting",
+      "bot_detection": "Bot-Erkennung",
+      "fraud_prevention": "Betrugsprävention",
+      "captcha": "CAPTCHA",
+      "waf_cdn": "Firewall/CDN"
+    },
+    "statusValues": [
+      "bestätigt",
+      "unbestätigt"
+    ],
+    "note": "Jedes Merkmal nennt seine Quelle. Nicht durch öffentliche Herstellerdokumentation belegbare Merkmale aus Feldbeobachtungen sind transparent als 'unbestätigt' markiert.",
+    "changelog": [
+      "09.12.2026: akstat.io bei Akamai Bot Manager entfernt – Domain gehört zur Performance-Messung Akamai mPulse, nicht zur Bot-Erkennung (Fehlzuordnung).",
+      "09.12.2026: Neue Kategorie waf_cdn (Firewall/CDN) in _meta.categories ergänzt – Trennung allgemeiner WAF-/CDN-Mechanismen von dedizierter Bot-Erkennung.",
+      "09.12.2026: cloudflare_turnstile aufgeteilt in cloudflare_turnstile (captcha), cloudflare_waf (waf_cdn) und cloudflare_bot_management (bot_detection) – Trennung von CAPTCHA-Widget, allgemeiner WAF-Challenge und Bot Management.",
+      "09.12.2026: Imperva bereinigt und imperva_waf (waf_cdn) ergänzt – DNS-Domain incapdns.net sowie unbelegte globalObjects reese84 und ___utmvc entfernt; WAF-Cookies visid_incap_, incap_ses_ und ___utmvc in imperva_waf gebündelt.",
+      "09.12.2026: Cookie ^TS01[0-9a-fA-F]{4,12}$ aus shape_f5 in neuen Anbieter f5_bigip_waf (waf_cdn) verschoben – TS01-Präfix gehört allgemein zu F5 BIG-IP ASM/WAF statt spezifisch zur Bot-Erkennung.",
+      "09.12.2026: scriptDomains kasada.io, shapesecurity.com und biocatch.com entfernt – Hersteller-Websites statt produktiver Kunden-Skriptdomains.",
+      "09.12.2026: Cookie x-kpsdk-ct bei kasada entfernt – Primär HTTP-Header bzw. Storage-Token des Kasada-SDKs, kein reguläres Cookie.",
+      "09.12.2026: /akam/1[0-9]/pixel_..., /akam/1[0-9]/[0-9a-fA-F]{6,16}... und bazadebezolkohpepadr aus akamai_bot_manager entfernt – Merkmale gehören zu Akamai RUM (Performance-Messung), nicht zum Bot Manager.",
+      "09.12.2026: fingerprintjs aufgeteilt in fingerprintjs_oss und fingerprint_pro – Trennung der lokalen Open-Source-Bibliothek vom kommerziellen Dienst Fingerprint Pro."
+    ]
+  },
+  "vendors": [
+    {
+      "id": "fingerprintjs_oss",
+      "name": "FingerprintJS (Open Source)",
+      "category": "fingerprinting",
+      "categoryLabel": "Fingerprinting",
+      "scriptDomains": [
+        {
+          "pattern": "openfpcdn.io",
+          "source": "FingerprintJS Open-Source Docs (GitHub/README: openfpcdn.io/fingerprintjs)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/@fingerprintjs/fingerprintjs",
+          "matchType": "substring",
+          "source": "FingerprintJS Official NPM Package (@fingerprintjs/fingerprintjs & -pro) Pfad in CDN-/Self-Hosted-Bundles",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "FingerprintJS",
+          "source": "FingerprintJS Open-Source Docs – UMD/Browser-Global window.FingerprintJS",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "Fingerprint2",
+          "source": "FingerprintJS v2 Open-Source Repository – Legacy-Global window.Fingerprint2",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": []
+    },
+    {
+      "id": "fingerprint_pro",
+      "name": "Fingerprint Pro",
+      "category": "fingerprinting",
+      "categoryLabel": "Fingerprinting",
+      "scriptDomains": [
+        {
+          "pattern": "fpjscdn.net",
+          "source": "Fingerprint Pro Docs – JS Agent CDN-Integration (fpjscdn.net)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "fpnpmcdn.net",
+          "source": "Fingerprint Pro Docs – NPM Loader CDN-Domain (fpnpmcdn.net)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "api.fpjs.io",
+          "source": "Fingerprint Pro Docs – Browser Ingress API Endpoint (Global/US/EU/AP: *.api.fpjs.io)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "[?&]ii=fingerprint-pro-",
+          "matchType": "regex",
+          "source": "Fingerprint Pro JS Agent Loader – Integrationsparameter ii=fingerprint-pro-* bei Custom-Subdomain- und Proxy-Setups",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/v3/[A-Za-z0-9]{16,32}/loader_v[0-9]+\\.[0-9]+\\.[0-9]+\\.js",
+          "matchType": "regex",
+          "source": "Fingerprint Pro Docs – Custom-Subdomain- und CloudFront/Cloudflare-Proxy-Loader-Pfadstruktur",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "__fpjs_d_m",
+          "source": "In einzelnen gebündelten FingerprintJS-Builds beobachtetes internes Modul-Flag ohne öffentliche API-Garantie",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_vid_t",
+          "matchType": "exact",
+          "source": "Fingerprint Pro Docs – First-Party Visitor Cookie (_vid_t) bei Custom-Subdomain-Setup",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_iidt",
+          "matchType": "exact",
+          "source": "Fingerprint Pro Docs – Ingress Device Identification Cookie (_iidt)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "threatmetrix",
+      "name": "LexisNexis ThreatMetrix",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "online-metrix.net",
+          "source": "LexisNexis ThreatMetrix Digital Identity Network – Standard-Profiling-Domain (h.online-metrix.net)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/fp/tags\\.js\\?(?:.*&)?org_id=",
+          "matchType": "regex",
+          "source": "LexisNexis ThreatMetrix Integrationsleitfaden – Profiling-Skript /fp/tags.js?org_id=...&session_id=... (häufig über First-Party-CNAME-Subdomain)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/fp/check\\.js\\?(?:.*&)?org_id=",
+          "matchType": "regex",
+          "source": "Feldbeobachtung auf First-Party-CNAME-Subdomains von ThreatMetrix (/fp/check.js mit org_id)",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "/fp/clear\\.png\\?(?:.*&)?org_id=",
+          "matchType": "regex",
+          "source": "Feldbeobachtung des ThreatMetrix-Profiling-Pixels (/fp/clear.png mit org_id) auf CNAME-Subdomains",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "thm_get_session",
+          "source": "In älteren kundenseitigen ThreatMetrix-Tag-Wrappern beobachtete globale Hilfsfunktion, öffentlich nicht dokumentiert",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "tmx_profiling_started",
+          "source": "Vereinzelt in Kunden-Integrationen beobachtetes Status-Flag, nicht offiziell dokumentiert",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "thx_guid",
+          "matchType": "exact",
+          "source": "In ThreatMetrix-Profilings beobachtetes Browser-GUID-Cookie, ohne frei zugängliche Hersteller-Spezifikation",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "akamai_bot_manager",
+      "name": "Akamai Bot Manager",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/_sec/cp_challenge/",
+          "matchType": "substring",
+          "source": "Feldbeobachtung des Akamai Bot Manager Crypto-Challenge-Endpunkts (/_sec/cp_challenge/) auf geschützten Domains",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "bmak",
+          "source": "Aus Sicherheitsanalysen bekanntes internes Sensor-Objekt (window.bmak) in Akamai-Bot-Manager-Skripten, offiziell undokumentiert",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_abck",
+          "matchType": "exact",
+          "source": "Akamai Bot Manager Official Documentation – Sensor- und Telemetrie-Cookie (_abck)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "bm_sz",
+          "matchType": "exact",
+          "source": "Akamai Bot Manager Official Documentation – Session-Sizing-Cookie (bm_sz)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "ak_bmsc",
+          "matchType": "exact",
+          "source": "Akamai Bot Manager Official Documentation – Bot-Traffic-Session-Cookie (ak_bmsc)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "bm_sv",
+          "matchType": "exact",
+          "source": "Akamai Bot Manager Official Documentation – Session-Validation-Cookie (bm_sv)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "bm_mi",
+          "matchType": "exact",
+          "source": "In neueren Akamai-Bot-Manager-Setups beobachtetes Begleit-Cookie, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "human_perimeterx",
+      "name": "HUMAN / PerimeterX",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [
+        {
+          "pattern": "perimeterx.net",
+          "source": "HUMAN Security (PerimeterX) Docs – Sensor- und Collector-Domains (client.perimeterx.net, collector-*.perimeterx.net)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "px-cdn.net",
+          "source": "HUMAN Security (PerimeterX) Docs – Challenge-/Captcha-CDN (captcha.px-cdn.net)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "px-cloud.net",
+          "source": "HUMAN Security (PerimeterX) Docs – Cloud-Collector-Infrastruktur (*.px-cloud.net)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "pxchk.net",
+          "source": "In PerimeterX-Integrationen beobachtete Check-Domain, öffentlich nicht zentral dokumentiert",
+          "status": "unbestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/PX[A-Za-z0-9]{4,12}/main\\.min\\.js",
+          "matchType": "regex",
+          "source": "HUMAN / PerimeterX JS Sensor Integration Docs – Sensor-Pfad (/PX<AppID>/main.min.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/[A-Za-z0-9]{4,12}/xhr/api/v[12]/collector",
+          "matchType": "regex",
+          "source": "HUMAN / PerimeterX First-Party Enforcer Docs – First-Party XHR-Collector-Route (/<AppID-Suffix>/xhr/api/v2/collector)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/[A-Za-z0-9]{4,12}/captcha/captcha\\.js\\?(?:.*&)?a=",
+          "matchType": "regex",
+          "source": "HUMAN / PerimeterX First-Party Enforcer Docs – First-Party Block-/Challenge-Skriptpfad",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "_pxAppId",
+          "source": "HUMAN / PerimeterX JS Sensor Snippet Docs – Pflichtvariable window._pxAppId",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_pxParam1",
+          "source": "HUMAN / PerimeterX Custom Parameters Docs – Optionale Variable window._pxParam1",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_pxVid",
+          "source": "In PerimeterX-Integrationen beobachtete globale Visitor-ID-Variable, nicht in allen Versionen gesetzt",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_px3",
+          "matchType": "exact",
+          "source": "HUMAN / PerimeterX Cookie Documentation – Aktuelles Risikobewertungs-Cookie (_px3)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_px2",
+          "matchType": "exact",
+          "source": "HUMAN / PerimeterX Cookie Documentation – Risikobewertungs-Cookie v2 (_px2)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_pxvid",
+          "matchType": "exact",
+          "source": "HUMAN / PerimeterX Cookie Documentation – Visitor-ID-Cookie (_pxvid)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_pxhd",
+          "matchType": "exact",
+          "source": "HUMAN / PerimeterX Cookie Documentation – Host-Detection-Cookie (_pxhd)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "_pxde",
+          "matchType": "exact",
+          "source": "HUMAN / PerimeterX Cookie Documentation – Data-Enrichment-Cookie (_pxde)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "datadome",
+      "name": "DataDome",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [
+        {
+          "pattern": "datadome.co",
+          "source": "DataDome Docs – JS Tag & Signal Endpoint (js.datadome.co/tags.js, api-js.datadome.co)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "captcha-delivery.com",
+          "source": "DataDome Docs – Challenge- & CAPTCHA-Auslieferungsdomain (geo.captcha-delivery.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/js/\\?(?:.*&)?ddk=",
+          "matchType": "regex",
+          "source": "Feldbeobachtung des DataDome First-Party-/Custom-Subdomain-Endpunkts mit DataDome-Key-Parameter (ddk=)",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "/captcha/\\?initialCid=.*&cid=",
+          "matchType": "regex",
+          "source": "DataDome Interstitial-/Challenge-URL-Struktur (initialCid & cid Parameter)",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "ddjskey",
+          "source": "DataDome JS Tag Integration Docs – Konfigurationsschlüssel window.ddjskey",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "ddoptions",
+          "source": "DataDome JS Tag Integration Docs – Konfigurations-Objekt window.ddoptions",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "datadome",
+          "matchType": "exact",
+          "source": "DataDome Official Cookie Documentation – Session-Cookie (datadome)",
+          "status": "bestätigt"
+        }
+      ],
+      "responseHeaders": [
+        {
+          "name": "x-datadome",
+          "source": "DataDome HTTP Response Header Documentation – x-datadome Schutz-Header",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare_turnstile",
+      "name": "Cloudflare Turnstile",
+      "category": "captcha",
+      "categoryLabel": "CAPTCHA",
+      "scriptDomains": [
+        {
+          "pattern": "challenges.cloudflare.com",
+          "source": "Cloudflare Turnstile Developer Docs – Widget-Skriptdomain (challenges.cloudflare.com/turnstile/v0/api.js)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/turnstile/v0/api\\.js",
+          "matchType": "regex",
+          "source": "Cloudflare Turnstile Developer Docs – Client-Side Rendering Skriptpfad (/turnstile/v0/api.js)",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "turnstile",
+          "source": "Cloudflare Turnstile Developer Docs – JavaScript API Objekt window.turnstile",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": []
+    },
+    {
+      "id": "cloudflare_waf",
+      "name": "Cloudflare WAF",
+      "category": "waf_cdn",
+      "categoryLabel": "Firewall/CDN",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/cdn-cgi/challenge-platform/",
+          "matchType": "substring",
+          "source": "Cloudflare Bot Management / Managed Challenge Docs – First-Party-Pfad (/cdn-cgi/challenge-platform/) auf geschützten Domains",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "_cf_chl_opt",
+          "source": "Auf Cloudflare-Challenge-Seiten gesetztes internes Options-Objekt (window._cf_chl_opt), keine öffentliche API",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "cf_clearance",
+          "matchType": "exact",
+          "source": "Cloudflare Fundamentals Cookie Reference – Challenge Clearance Cookie (cf_clearance)",
+          "status": "bestätigt"
+        }
+      ],
+      "responseHeaders": [
+        {
+          "name": "cf-ray",
+          "source": "Cloudflare Fundamentals HTTP Request/Response Headers – CF-Ray Header",
+          "status": "bestätigt"
+        },
+        {
+          "name": "cf-mitigated",
+          "source": "Cloudflare Managed Challenge / WAF Docs – cf-mitigated Response Header",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare_bot_management",
+      "name": "Cloudflare Bot Management",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/cdn-cgi/bm/cv/",
+          "matchType": "substring",
+          "source": "Älterer Cloudflare Bot Management First-Party-Endpunkt (/cdn-cgi/bm/cv/), offiziell nicht mehr aktiv dokumentiert",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [],
+      "cookies": [
+        {
+          "pattern": "__cf_bm",
+          "matchType": "exact",
+          "source": "Cloudflare Fundamentals Cookie Reference – Cloudflare Bot Management Cookie (__cf_bm)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "kasada",
+      "name": "Kasada",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/149e9513-01fa-4fb0-aad4-566afd725d1b/2d206a39-8ed7-437e-a3be-862e0f06eea3/",
+          "matchType": "substring",
+          "source": "Aus Sicherheitsanalysen bekannter First-Party-Endpunktpfad von Kasada (ips.js, /tl, /fp), keine öffentliche Hersteller-Doku",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "/kpsdk/",
+          "matchType": "substring",
+          "source": "In einzelnen First-Party-Integrationen beobachteter Pfad für das Kasada Client SDK, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "KPSDK",
+          "source": "Globales SDK-Konfigurationsobjekt (window.KPSDK) des Kasada Web-Clients, Dokumentation nicht öffentlich zugänglich",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "kp_uid",
+          "matchType": "exact",
+          "source": "Vereinzelt berichtetes Kasada-Sitzungsmerkmal, nicht durch öffentliche Dokumentation belegt",
+          "status": "unbestätigt"
+        }
+      ],
+      "responseHeaders": [
+        {
+          "name": "x-kpsdk-ct",
+          "source": "Kasada Client SDK HTTP Response Header (x-kpsdk-ct), öffentlich nicht zentral dokumentiert",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "imperva_incapsula",
+      "name": "Imperva / Incapsula",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/_Incapsula_Resource",
+          "matchType": "substring",
+          "source": "Imperva Cloud WAF / Bot Protection Docs – First-Party-Pfad (/_Incapsula_Resource) für Sicherheits- und Challenge-Skripte",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [],
+      "cookies": [
+        {
+          "pattern": "reese84",
+          "matchType": "exact",
+          "source": "Imperva Advanced Bot Protection Documentation – Bot-Protection-Token-Cookie (reese84)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "imperva_waf",
+      "name": "Imperva Cloud WAF",
+      "category": "waf_cdn",
+      "categoryLabel": "Firewall/CDN",
+      "scriptDomains": [],
+      "urlPatterns": [],
+      "globalObjects": [],
+      "cookies": [
+        {
+          "pattern": "visid_incap_",
+          "matchType": "prefix",
+          "source": "Imperva Cloud WAF Cookie Reference – Visitor-ID-Cookie (visid_incap_<SiteID>)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "incap_ses_",
+          "matchType": "prefix",
+          "source": "Imperva Cloud WAF Cookie Reference – Session-Cookie (incap_ses_<ID>_<SiteID>)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "___utmvc",
+          "matchType": "exact",
+          "source": "Historisches Incapsula-Client-Klassifikations-Cookie (___utmvc), öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "responseHeaders": [
+        {
+          "name": "x-iinfo",
+          "source": "Imperva Cloud WAF HTTP Response Header Reference – x-iinfo Header",
+          "status": "bestätigt"
+        },
+        {
+          "name": "x-cdn",
+          "valuePattern": "Imperva|Incapsula",
+          "matchType": "regex",
+          "source": "Imperva Cloud WAF HTTP Response Header Reference – x-cdn: Imperva / Incapsula",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "shape_f5",
+      "name": "Shape / F5 Bot Defense",
+      "category": "bot_detection",
+      "categoryLabel": "Bot-Erkennung",
+      "scriptDomains": [],
+      "urlPatterns": [
+        {
+          "pattern": "/__imp_apg__/js/",
+          "matchType": "substring",
+          "source": "In Feldanalysen von Bot-Defense-Gateways beobachteter First-Party-Injektionspfad, öffentlich nicht dokumentiert",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "/sxp/i/",
+          "matchType": "substring",
+          "source": "In F5 Distributed Cloud Bot Defense beobachtetes First-Party-Pfadmuster, keine öffentliche Spezifikation",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "[?&]__shape_",
+          "matchType": "regex",
+          "source": "In einzelnen Shape-Enterprise-Integrationen beobachtetes Query-Muster, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "__xr_bmobdb__",
+          "source": "Aus Reverse-Engineering-Analysen bekannter obfuskierter Global-Name älterer Shape-Skripte (häufige Rotation, daher unbestätigt)",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "_imp_apg_dip_",
+          "source": "In Feldbeobachtungen dokumentierte globale Variable eines Bot-Defense-Snippets, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_imp_apg_r_",
+          "matchType": "exact",
+          "source": "In Bot-Defense-Deployments beobachtetes Telemetrie-Cookie, offizielle F5/Shape-Zuordnung öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "f5_bigip_waf",
+      "name": "F5 BIG-IP WAF",
+      "category": "waf_cdn",
+      "categoryLabel": "Firewall/CDN",
+      "scriptDomains": [],
+      "urlPatterns": [],
+      "globalObjects": [],
+      "cookies": [
+        {
+          "pattern": "^TS01[0-9a-fA-F]{4,12}$",
+          "matchType": "regex",
+          "source": "F5 BIG-IP ASM / Advanced WAF Knowledge Base – F5 Sicherheits-/Session-Cookie-Präfix TS01<hex> (umfasst WAF & Bot-Profile)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "arkose_labs",
+      "name": "Arkose Labs (FunCaptcha)",
+      "category": "captcha",
+      "categoryLabel": "CAPTCHA",
+      "scriptDomains": [
+        {
+          "pattern": "arkoselabs.com",
+          "source": "Arkose Labs Developer Docs – Client-API-Domains (client-api.arkoselabs.com, *-api.arkoselabs.com)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "funcaptcha.com",
+          "source": "Arkose Labs / FunCaptcha Docs – API- und Asset-Domain (api.funcaptcha.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/v2/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/api\\.js",
+          "matchType": "regex",
+          "source": "Arkose Labs v2 Enforcement Integration Docs – Skriptpfad /v2/<Public-Key-UUID>/api.js (auch auf kundeneigenen Subdomains)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/fc/gt2/public_key/",
+          "matchType": "substring",
+          "source": "Arkose Labs Challenge-Token-Endpunkt (/fc/gt2/public_key/<Key>) auf API- und Custom-Subdomains",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "ArkoseEnforcement",
+          "source": "Arkose Labs Client-API Docs – Enforcement-Instanz / Konstruktor ArkoseEnforcement",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "FunCaptcha",
+          "source": "Arkose Labs Legacy v1 Integration Docs – Globaler Konstruktor window.FunCaptcha",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "arkose_session",
+          "matchType": "exact",
+          "source": "Arkose Labs arbeitet primär mit Sitzungs-Tokens; ein festes Standard-Cookie ist öffentlich nicht bestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "hcaptcha",
+      "name": "hCaptcha",
+      "category": "captcha",
+      "categoryLabel": "CAPTCHA",
+      "scriptDomains": [
+        {
+          "pattern": "hcaptcha.com",
+          "source": "hCaptcha Developer Docs – Widget-Skript & Assets (js.hcaptcha.com/1/api.js, newassets.hcaptcha.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/captcha/v1/[0-9a-fA-F]{4,32}/static/hcaptcha\\.html",
+          "matchType": "regex",
+          "source": "hCaptcha Widget-Frame-Pfadstruktur (auch bei hCaptcha Enterprise Custom-Asset-Hosts)",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "hcaptcha",
+          "source": "hCaptcha Developer Docs – JavaScript API Objekt window.hcaptcha",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "hc_accessibility",
+          "matchType": "exact",
+          "source": "hCaptcha Privacy & Cookie Notice – Accessibility-Cookie (hc_accessibility)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "hmt_id",
+          "matchType": "exact",
+          "source": "In einzelnen hCaptcha-Enterprise-Kontexten beobachtetes Telemetrie-Cookie, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "recaptcha",
+      "name": "Google reCAPTCHA",
+      "category": "captcha",
+      "categoryLabel": "CAPTCHA",
+      "scriptDomains": [
+        {
+          "pattern": "recaptcha.net",
+          "source": "Google reCAPTCHA Developer Docs – Dedizierte globale Auslieferungsdomain (www.recaptcha.net)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/recaptcha/api\\.js",
+          "matchType": "regex",
+          "source": "Google reCAPTCHA v2/v3 Developer Docs – Standard-Skriptpfad (www.google.com/recaptcha/api.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/recaptcha/enterprise\\.js",
+          "matchType": "regex",
+          "source": "Google Cloud reCAPTCHA Enterprise Docs – Enterprise-Skriptpfad (/recaptcha/enterprise.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/recaptcha/api2/",
+          "matchType": "substring",
+          "source": "Google reCAPTCHA Widget-Iframe- und Token-Endpunktpfad (/recaptcha/api2/anchor, /recaptcha/api2/bframe)",
+          "status": "bestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "grecaptcha",
+          "source": "Google reCAPTCHA Developer Docs – JavaScript API Objekt window.grecaptcha",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "___grecaptcha_cfg",
+          "source": "Internes Laufzeit-Konfigurationsobjekt der Google-reCAPTCHA-Bibliothek, nicht Teil der öffentlichen API-Garantie",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_GRECAPTCHA",
+          "matchType": "exact",
+          "source": "Google reCAPTCHA Documentation – Risikoanalyse-Cookie (_GRECAPTCHA)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "sift",
+      "name": "Sift",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "sift.com",
+          "source": "Sift Developer Docs – JavaScript Snippet CDN (cdn.sift.com/s.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "siftscience.com",
+          "source": "Sift Legacy Snippet & Beacon Domains (cdn.siftscience.com, api3.siftscience.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/sift[-_.]beacon\\.js",
+          "matchType": "regex",
+          "source": "Selbstgehostete Shop-Wrapper-Benennung für das Sift-Snippet, nicht vom Hersteller vorgeschrieben",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "_sift",
+          "source": "Sift Developer Docs – JavaScript Snippet Command-Array window._sift",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "__ss_tk",
+          "matchType": "exact",
+          "source": "In älteren Sift-Science-Integrationen beobachtetes Sitzungs-Cookie, aktuell öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "forter",
+      "name": "Forter",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "forter.com",
+          "source": "Forter Privacy & Integration Documentation – JavaScript- und Collector-Domains (*.forter.com, *.cdn4.forter.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/sn/[0-9a-fA-F]{8,16}/script\\.js",
+          "matchType": "regex",
+          "source": "Typisches Forter-Merchant-Skriptpfadmuster (/sn/<SiteID>/script.js), auch über First-Party-Proxies beobachtet, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "ftr__startScriptLoad",
+          "source": "Im Forter-Loader-Snippet gesetzte globale Zeitstempel-Variable, Dokumentation nicht öffentlich zugänglich",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "forterSiteId",
+          "source": "In E-Commerce-Plugin-Integrationen verwendete Konfigurationsvariable, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "forterToken",
+          "matchType": "exact",
+          "source": "Forter Checkout-/Cookie-Dokumentation (z. B. Adobe Commerce/Shopify Plugins) – Client-Token-Cookie (forterToken)",
+          "status": "bestätigt"
+        }
+      ]
+    },
+    {
+      "id": "riskified",
+      "name": "Riskified",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "riskified.com",
+          "source": "Riskified Developer Docs – Storefront Beacon Domain (beacon.riskified.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/riskified[-_.]beacon\\.js",
+          "matchType": "regex",
+          "source": "In Shop-Themes beobachteter Wrapper-Pfad für den Riskified Beacon, nicht offiziell standardisiert",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "RISKX",
+          "source": "Riskified Developer Docs – Storefront Beacon JavaScript API Objekt window.RISKX (z. B. RISKX.go)",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_riskified",
+          "matchType": "exact",
+          "source": "Riskified nutzt primär die Shop-Session-ID; eigenes Cookie _riskified in einzelnen Integrationen unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "signifyd",
+      "name": "Signifyd",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "signifyd.com",
+          "source": "Signifyd Developer Docs – Device Fingerprint Script Domain (cdn-scripts.signifyd.com)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "imgsct.com",
+          "source": "Signifyd Developer Docs – Device-Telemetrie-Domain (imgsct.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/api/script-tag\\.js\\?(?:.*&)?orderSessionId=",
+          "matchType": "regex",
+          "source": "Abgeleiteter Signifyd-Skriptpfad bei Proxy-Einbindung mit orderSessionId, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "SIGNIFYD_GLOBAL",
+          "source": "Signifyd Device Fingerprint & Commerce-Plugin-Dokumentation – Globales Objekt window.SIGNIFYD_GLOBAL",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "signifyd_sid",
+          "matchType": "exact",
+          "source": "Signifyd übergibt Sitzungs-IDs regulär per data-order-session-id; Cookie signifyd_sid in Shop-Adaptern unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "iovation_transunion",
+      "name": "Iovation / TransUnion TruValidate",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "iesnare.com",
+          "source": "TransUnion TruValidate (iovation) Docs – Device-Profiling-Domain (mpsnare.iesnare.com)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "iovation.com",
+          "source": "TransUnion TruValidate (iovation) Docs – Profiling-Domain (ci-mpsnare.iovation.com)",
+          "status": "bestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/iojs/[0-9.]+/snare\\.js",
+          "matchType": "regex",
+          "source": "TransUnion TruValidate (iovation) First-Party- und CNAME-Skriptpfad (/iojs/<Version>/snare.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/iojs/latest/snare.js",
+          "matchType": "substring",
+          "source": "TransUnion TruValidate (iovation) First-Party-Skriptpfad (/iojs/latest/snare.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/iojs/[0-9.]+/dyn_wdp\\.js",
+          "matchType": "regex",
+          "source": "Feldbeobachtung des dynamisch nachgeladenen iovation-Profilingskripts (dyn_wdp.js) auf CNAME-Subdomains",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "IGLOO",
+          "source": "TransUnion TruValidate (iovation) FraudForce/Web-SDK Guide – Globales Namespace-Objekt window.IGLOO",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "ioGetBlackbox",
+          "source": "TransUnion TruValidate (iovation) Integration Guide – Globale Funktion window.ioGetBlackbox",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "io_bbout_element_id",
+          "source": "iovation Legacy Integration Guide – Globale Konfigurationsvariable window.io_bbout_element_id",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "io_token",
+          "matchType": "exact",
+          "source": "iovation erzeugt primär einen Blackbox-Formularwert; ein eigenes Cookie io_token ist öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "biocatch",
+      "name": "BioCatch",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "we-stats.com",
+          "source": "Aus Datenschutzhinweisen von Banken bekannte BioCatch-Collector-Domain (*.we-stats.com, z. B. bcdn-god.we-stats.com), Hersteller-Doku nicht öffentlich",
+          "status": "unbestätigt"
+        },
+        {
+          "pattern": "bc2.live",
+          "source": "In Feldanalysen beobachtete BioCatch-Collector-Infrastruktur, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/api/v[0-9]+/wup\\?(?:.*&)?cid=",
+          "matchType": "regex",
+          "source": "Aus Sicherheitsanalysen und First-Party-Banking-Subdomains bekannter BioCatch-Telemetrie-Endpunkt (/api/v6/wup?cid=...), öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "cdApi",
+          "source": "Bekanntes globales BioCatch Web-SDK-Objekt window.cdApi (setCustomerSessionId, changeContext); SDK-Doku nicht öffentlich zugänglich",
+          "status": "unbestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "bc_cspd",
+          "matchType": "exact",
+          "source": "Vereinzelt in BioCatch-Integrationen beobachtetes Sitzungsmerkmal, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    },
+    {
+      "id": "seon",
+      "name": "SEON",
+      "category": "fraud_prevention",
+      "categoryLabel": "Betrugsprävention",
+      "scriptDomains": [
+        {
+          "pattern": "seon.io",
+          "source": "SEON Developer Docs – Device Fingerprinting JS Agent CDN (cdn.seon.io/js/v5/agent.js, v6/agent.js)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "seondf.com",
+          "source": "SEON JS SDK Docs & NPM-Paket (@seontechnologies/seon-javascript-sdk) – Alternative Collector-/CDN-Domain (*.seondf.com)",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "deviceinf.com",
+          "source": "In SEON-SDK-Konfigurationen beobachtete Fallback-Domain für Device-Intelligence, öffentlich unbestätigt",
+          "status": "unbestätigt"
+        }
+      ],
+      "urlPatterns": [
+        {
+          "pattern": "/@seontechnologies/seon-javascript-sdk",
+          "matchType": "substring",
+          "source": "Offizieller NPM-Paketpfad (@seontechnologies/seon-javascript-sdk) bei Self-Hosting-/Bundle-Einbindung",
+          "status": "bestätigt"
+        },
+        {
+          "pattern": "/js/v[456]/agent\\.umd\\.js",
+          "matchType": "regex",
+          "source": "Typischer Pfad beim Selbsthosten des SEON UMD-Bundles, vom Hersteller nicht starr vorgeschrieben",
+          "status": "unbestätigt"
+        }
+      ],
+      "globalObjects": [
+        {
+          "pattern": "seon",
+          "source": "SEON Developer Docs – Globales JavaScript-SDK-Objekt window.seon (seon.config / seon.getBase64Session)",
+          "status": "bestätigt"
+        }
+      ],
+      "cookies": [
+        {
+          "pattern": "_seon_session",
+          "matchType": "exact",
+          "source": "SEON liefert standardmäßig einen Base64-Payload ans Frontend; eigenes Cookie _seon_session ist unbestätigt",
+          "status": "unbestätigt"
+        }
+      ]
+    }
+  ]
+}
